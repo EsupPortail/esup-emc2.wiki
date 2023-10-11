@@ -3,6 +3,9 @@ C'est quoi EMC2
 
 EMC2 (Emploi Mobilité Carrière Compétences) est un outil proposant de GPEC (Gestion Prévisionnelle des Emplois et des Compétences) permettant de dématérialiser la gestion du personnel mais aussi d'autre processus de ressources humaines comme les entretiens professionnels ou la formation.
 
+
+C'est comment EMC2
+===
 La plateforme est *open-source* et développée en PHP/Laminas et utilise une base de données PostgreSQL. 
 Les données de l'établissement sont synchronisées depuis le système d'information d'un établissement vers cette base de données.
 
