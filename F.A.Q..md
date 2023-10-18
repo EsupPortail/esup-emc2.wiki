@@ -14,16 +14,16 @@ Voici la liste des modules/extensions lister par la commande `dpkg -l | grep php
 `php8.0-cli` (command-line interpreter for the PHP scripting language),
 `php8.0-common` (documentation, examples and common module for PHP),
 `php8.0-curl` (CURL module for PHP),
-* ii  php8.0-dev                           1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        Files for PHP8.0 module development
-* ii  php8.0-fpm                           1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        server-side, HTML-embedded scripting language (FPM-CGI binary)
-* ii  php8.0-gd                            1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        GD module for PHP
-* ii  php8.0-intl                          1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        Internationalisation module for PHP
-* ii  php8.0-ldap                          1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        LDAP module for PHP
-* ii  php8.0-mbstring                      1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        MBSTRING module for PHP
-* ii  php8.0-opcache                       1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        Zend OpCache module for PHP
-* ii  php8.0-pgsql                         1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        PostgreSQL module for PHP
-* ii  php8.0-readline                      1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        readline module for PHP
-* ii  php8.0-xml                           1:8.0.30-2+0~20230904.59+debian11~1.gbp806e95                              amd64        DOM, SimpleXML, XML, and XSL module for PHP
+php8.0-dev (Files for PHP8.0 module development),
+php8.0-fpm (server-side, HTML-embedded scripting language (FPM-CGI binary)),
+php8.0-gd (GD module for PHP),
+php8.0-intl (Internationalisation module for PHP),
+php8.0-ldap (LDAP module for PHP),
+php8.0-mbstring (MBSTRING module for PHP),
+php8.0-opcache (Zend OpCache module for PHP),
+php8.0-pgsql (PostgreSQL module for PHP),
+php8.0-readline (readline module for PHP),
+php8.0-xml (DOM, SimpleXML, XML, and XSL module for PHP).
 
 ***
 
