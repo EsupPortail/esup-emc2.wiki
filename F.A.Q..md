@@ -14,16 +14,16 @@ Voici la liste des modules/extensions lister par la commande `dpkg -l | grep php
 `php8.0-cli` (command-line interpreter for the PHP scripting language),
 `php8.0-common` (documentation, examples and common module for PHP),
 `php8.0-curl` (CURL module for PHP),
-php8.0-dev (Files for PHP8.0 module development),
-php8.0-fpm (server-side, HTML-embedded scripting language (FPM-CGI binary)),
-php8.0-gd (GD module for PHP),
-php8.0-intl (Internationalisation module for PHP),
-php8.0-ldap (LDAP module for PHP),
-php8.0-mbstring (MBSTRING module for PHP),
-php8.0-opcache (Zend OpCache module for PHP),
-php8.0-pgsql (PostgreSQL module for PHP),
-php8.0-readline (readline module for PHP),
-php8.0-xml (DOM, SimpleXML, XML, and XSL module for PHP).
+`php8.0-dev` (Files for PHP8.0 module development),
+`php8.0-fpm` (server-side, HTML-embedded scripting language (FPM-CGI binary)),
+`php8.0-gd` (GD module for PHP),
+`php8.0-intl` (Internationalisation module for PHP),
+`php8.0-ldap` (LDAP module for PHP),
+`php8.0-mbstring` (MBSTRING module for PHP),
+`php8.0-opcache` (Zend OpCache module for PHP),
+`php8.0-pgsql` (PostgreSQL module for PHP),
+`php8.0-readline` (readline module for PHP),
+`php8.0-xml` (DOM, SimpleXML, XML, and XSL module for PHP).
 
 ***
 
