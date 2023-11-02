@@ -7,6 +7,8 @@ EMC2 n'a pas été testé sous ces autres systèmes d'exploitations.
 
 **Nous utilisons PHP-FPM et Apache sur les instances de l'Université de Caen Normandie**. Il est surement possible d'utiliser ici d'autres choses en adaptant les configurations qui seront décrites dans la suite.
 
+**Nous supposerons aussi que si le serveur est derrière un proxy alors les variables d'environnement associées sont bien positionnées**. Notamment les variables `http_proxy` et `https_proxy`.
+
 # Installation de PHP8 et des modules/extensions utiles
 
 L'installation de PHP8 et des modules/extensions se fait directement avec le gestionnaire de paquet de la distribution utilisée ; dans le cas de `debian` il s'agit de `apt`.
