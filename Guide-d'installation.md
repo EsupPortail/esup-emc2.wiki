@@ -9,6 +9,8 @@ EMC2 n'a pas été testé sous ces autres systèmes d'exploitations.
 
 **Nous supposerons aussi que si le serveur est derrière un proxy alors les variables d'environnement associées sont bien positionnées**. Notamment les variables `http_proxy` et `https_proxy`.
 
+**Nous supposerons que EMC2 sera installé dans le répertoire `/var/www/html` du serveur**. Ceci est facilement contournable en modifiant les configuration du serveur web.
+
 # Installation de PHP8 et des modules/extensions utiles
 
 L'installation de PHP8 et des modules/extensions se fait directement avec le gestionnaire de paquet de la distribution utilisée ; dans le cas de `debian` il s'agit de `apt`.
