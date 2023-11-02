@@ -13,5 +13,6 @@ L'installation de PHP8 et des modules/extensions se fait directement avec le ges
 
 `
 apt install php8.0-fpm
+
 apt install php8.0-bcmath php8.0-intl php8.0-ldap php8.0-xml php8.0-mbstring php8.0-gd php8.0-curl php8.0-pgsql
 `
