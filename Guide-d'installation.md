@@ -11,14 +11,18 @@ EMC2 n'a pas été testée sous ces autres systèmes d'exploitations.
 
 **Nous supposerons que EMC2 sera installée dans le répertoire `/var/www/html` du serveur**. Ceci est facilement contournable en modifiant les configuration du serveur web.
 
-# Installation de PHP8 et des modules/extensions utiles
+# Installation de PHP8, des modules/extensions utiles et autres choses utiles
 
 L'installation de PHP8 et des modules/extensions se fait directement avec le gestionnaire de paquet de la distribution utilisée ; dans le cas de `debian` il s'agit de `apt`.
 
 ```bash
 apt install php-fpm
-
 apt install php8.2-bcmath php8.2-intl php8.2-ldap php8.2-xml php8.2-mbstring php8.2-gd php8.2-curl php8.2-pgsql
+```
+On aura besoin de git pour la récupération du dépôt et les futures mises à jour
+
+```bash
+apt install git
 ```
 
 # Récupération du dépôt 
