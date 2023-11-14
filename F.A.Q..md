@@ -1,7 +1,6 @@
 * **Quelle version de PHP ai-je besoin ?**
 
-Aujourd'hui EMC2 fonctionne en `PHP 8.0` (Security Support Until 26 Nov 2023).
-Mais passera prochaine en `PHP 8.2` ; il reste quelques ajustements autour des bibliothèques "unicaen" utilisées dans le projet.
+Aujourd'hui EMC2 fonctionne en `PHP 8.2` (Security Support Until Dec 2025).
 
 ***
 
