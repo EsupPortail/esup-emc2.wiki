@@ -26,7 +26,7 @@ apt install php8.2-bcmath php8.2-intl php8.2-ldap php8.2-xml php8.2-mbstring php
 La prochaine étape consiste à cloner le dépôt.
 
 ```bash
-cd /var/www
-git clone ...
-mv emc2 html
+user@serveur:~$ cd /var/www
+user@serveur:/var/www$ git clone https://github.com/EsupPortail/esup-emc2.git
+user@serveur:/var/www$ mv emc2 html
 ```
