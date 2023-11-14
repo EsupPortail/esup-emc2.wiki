@@ -1,17 +1,17 @@
-C'est quoi EMC2 
+C'est quoi EMC2 ?
 ====
 
-EMC2 (Emploi Mobilité Carrière Compétences) est un outil proposant de GPEC (Gestion Prévisionnelle des Emplois et des Compétences) permettant de dématérialiser la gestion du personnel mais aussi d'autre processus de ressources humaines comme les entretiens professionnels ou la formation.
+EMC2 (Emploi Mobilité Carrière Compétences) est un outil proposant de GPEC (Gestion Prévisionnelle des Emplois et des Compétences) permettant de dématérialiser la gestion du personnel mais aussi d'autre processus de ressources humaines comme les entretiens professionnels. L'application propose également la gestion des formations internes.
 
 
-C'est comment EMC2
+C'est comment EMC2 ?
 ===
 La plateforme est *open-source* et développée en PHP/Laminas et utilise une base de données PostgreSQL. 
 Les données de l'établissement sont synchronisées depuis le système d'information d'un établissement vers cette base de données.
 
-C'est qui EMC2
+C'est qui EMC2 ?
 ===
-Aujourd'hui EMC2 est développée par la direction du système d'information de l'Université de Caen Normandie et est déployé dans deux établissements : 
+Aujourd'hui l'application EMC2 est développée par la direction du système d'information de l'Université de Caen Normandie et est déployée dans deux établissements : 
 - L'Université de Caen Normandie
 - Aix Marseille Université (en phase de test avancé)
 
