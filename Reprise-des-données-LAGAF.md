@@ -93,3 +93,5 @@ Voici l'ordre des appels à réaliser
 ## Troubleshooting
 
 Il est possible de stagiaires n'est pas pus être correctement identifier. Si telle est le cas dans la table `lagaf_stagiaire` la colonne `octopus_id` sera à la valeur `null`. Cela peut se produire dans le cas de stagiaire représentant des agent·es ne faisant plus partie de la structure.
+
+En l'absence d'interface, il est toutefois possible de "corriger" le lien antre la liste d'un·e stagiaire et d'un·e agent·e en base et de relancer l'importation des étapes `inscription` et `presence` qui dépendent de cette donnée.
