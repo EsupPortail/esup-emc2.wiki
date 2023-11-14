@@ -89,3 +89,7 @@ Voici l'ordre des appels à réaliser
 5. https://mon-instance-emc2.mon-univ.fr/import-lagaf/stagiaire (exploitera l'export Stagiaire.csv et remplira la table `lagaf_stagiaire` qui fera linker entre les données lagafs et les agent·es connu·es)
 6. https://mon-instance-emc2.mon-univ.fr/import-lagaf/inscription (exploitera l'export Inscription.csv et remplira la table `formation_instance_inscrit`)
 7. https://mon-instance-emc2.mon-univ.fr/import-lagaf/presence (exploitera l'export Presence.csv et remplira la table `formation_presence`)
+
+## Troubleshooting
+
+Il est possible de stagiaires n'est pas pus être correctement identifier. Si telle est le cas dans la table `lagaf_stagiaire` la colonne `octopus_id` sera à la valeur `null`. Cela peut se produire dans le cas de stagiaire représentant des agent·es ne faisant plus partie de la structure.
