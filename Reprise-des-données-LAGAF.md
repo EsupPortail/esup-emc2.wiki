@@ -78,3 +78,14 @@ _**TODO : mieux positionner ce répertoire.**_
 Il est à noter que seule ces extractions sont utilisée dans Mes Formations mais que la même méthode peut être utilisée pour les autres données de LAGAF. Mais que l'exploitation de ces données n'est pas pour le moment proposée par Mes Formations (et demandera du développement complémentaire).
 
 ## CSV vers EMC2/Mes Formations
+
+Une fois les données exportées et bien positionnées dans l'arborescence, il faut appeler une ensemble de route dans EMC2 afin de réaliser l'importation. Attention, ces routes doivent être appelées dans l'ordre et peuvent être longue à traiter (penser à augmenter le _timeout_ de votre serveur web).
+
+Voici l'odre des appels à réaliser
+1. https://mon-instance-emc2.mon-univ.fr/import-lagaf/theme  (exploitera l'export Theme.csv et remplira la table `formation_theme`)
+2. https://mon-instance-emc2.mon-univ.fr/import-lagaf/action (exploitera l'export Action.csv et remplira la table `formation`)
+3. https://mon-instance-emc2.mon-univ.fr/import-lagaf/session (exploitera l'export Session.csv et remplira la table `formation_instance`)
+4. https://mon-instance-emc2.mon-univ.fr/import-lagaf/seance (exploitera l'export Seance.csv et Plage.csv et remplira la table `formation_seance`)
+5. https://mon-instance-emc2.mon-univ.fr/import-lagaf/stagiaire (exploitera l'export Stagiaire.csv et remplira la table `lagaf_stagiaire` qui fera linker entre les données lagafs et les agent·es connu·es)
+6. https://mon-instance-emc2.mon-univ.fr/import-lagaf/inscription
+7. https://mon-instance-emc2.mon-univ.fr/import-lagaf/presence
