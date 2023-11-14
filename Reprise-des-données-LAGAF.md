@@ -10,8 +10,8 @@ Dans la suite ce fichier sera nommé `Source700.mdb` (qui est le nom du fichier 
 
 ## Les utilitaires de mdbtools et utilisations basiques
 
-`mdbtools` est un ensemble d'utilitaire permettant de transformer une base de données ACCESS en csv. 
-Sous les distributions debian et ubuntu cette suite d'utilitaire est packagée dans `apt`.
+`mdbtools` est un ensemble d'utilitaires permettant de transformer une base de données ACCESS en csv. 
+Sous les distributions debian et ubuntu cette suite d'utilitaires est packagée dans `apt`.
 
 Parmi les outils de `mdbtools`, nous utiliserons les outils suivants : 
 
@@ -58,7 +58,7 @@ user@machine:~$ mdb-export Source700.mdb TTheme > Theme.csv
 
 ## LAGAF vers CSV
 
-Pour chacune des tables lister ci-dessus, il est nécessaire de réaliser une extraction et de sauvegarder celle-ci dans un fichier `csv` (bien nommé, car EMC2 ne permet pas de paramétrer le nom de ces fichiers du fait de la nature unitaire de cette importation de donnée).
+Pour chacune des tables lister ci-dessus, il est nécessaire de réaliser une extraction et de sauvegarder celle-ci dans un fichier `csv` (bien nommer, car EMC2 ne permet pas de paramétrer le nom de ces fichiers du fait de la nature unitaire de cette importation de données).
 
 | Table ACCESS | Contenu | Nom du fichier d'export |
 |---|---|---|
@@ -71,15 +71,15 @@ Pour chacune des tables lister ci-dessus, il est nécessaire de réaliser une ex
 | TInscription | Inscriptions | Inscription.csv |
 | TPrésence | Présences | Presence.csv |
 
-Il faudra déposer ces fichiers dans le répertoire `upload/Source700_020922` à la racine de projet.
+Il faudra déposer ces fichiers dans le répertoire `upload/Source700_020922` à la racine du projet.
 
 _**TODO : mieux positionner ce répertoire.**_
 
-Il est à noter que seule ces extractions sont utilisée dans Mes Formations mais que la même méthode peut être utilisée pour les autres données de LAGAF. Mais que l'exploitation de ces données n'est pas pour le moment proposée par Mes Formations (et demandera du développement complémentaire).
+Il est à noter que seule ces extractions sont utilisée dans Mes Formations mais que la même méthode peut être utilisée pour les autres données de LAGAF. Mais l'exploitation de ces données n'est pour le moment pas proposée par Mes Formations (et demandera du développement complémentaire).
 
 ## CSV vers EMC2/Mes Formations
 
-Une fois les données exportées et bien positionnées dans l'arborescence, il faut appeler une ensemble de route dans EMC2 afin de réaliser l'importation. Attention, ces routes doivent être appelées dans l'ordre et peuvent être longue à traiter (penser à augmenter le _timeout_ de votre serveur web).
+Une fois les données exportées et bien positionnées dans l'arborescence, il faut appeler un ensemble de route dans EMC2 afin de réaliser l'importation. Attention, ces routes doivent être appelées dans l'ordre et peuvent être longue à traiter (NB. penser à augmenter le _timeout_ de votre serveur web).
 
 Voici l'ordre des appels à réaliser
 1. https://mon-instance-emc2.mon-univ.fr/import-lagaf/theme  (exploitera l'export Theme.csv et remplira la table `formation_theme`)
@@ -92,6 +92,6 @@ Voici l'ordre des appels à réaliser
 
 ## Troubleshooting
 
-Il est possible de stagiaires n'est pas pus être correctement identifier. Si telle est le cas dans la table `lagaf_stagiaire` la colonne `octopus_id` sera à la valeur `null`. Cela peut se produire dans le cas de stagiaire représentant des agent·es ne faisant plus partie de la structure.
+Il est possible que des stagiaires n'aient pas pu être correctement identifiés. Si tel est le cas dans la table `lagaf_stagiaire` la colonne `octopus_id` sera à la valeur `null`. Cela peut se produire dans le cas de stagiaires représentant des agent·es ne faisant plus partie de la structure.
 
-En l'absence d'interface, il est toutefois possible de "corriger" le lien antre la liste d'un·e stagiaire et d'un·e agent·e en base et de relancer l'importation des étapes `inscription` et `presence` qui dépendent de cette donnée.
+En l'absence d'interface, il est toutefois possible de "corriger" le lien entre la liste d'un·e stagiaire et d'un·e agent·e en base et de relancer l'importation des étapes `inscription` et `présence` qui dépendent de cette donnée.
