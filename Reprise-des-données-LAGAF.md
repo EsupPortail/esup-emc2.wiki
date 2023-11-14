@@ -56,10 +56,11 @@ user@machine:~$ mdb-export Source700.mdb TTheme > Theme.csv
 
 # Importer les données LAGAF dans EMC2/Mes Formations
 
+## LAGAF vers CSV
+
 Pour chacune des tables lister ci-dessus, il est nécessaire de réaliser une extraction et de sauvegarder celle-ci dans un fichier `csv` (bien nommé, car EMC2 ne permet pas de paramétrer le nom de ces fichiers du fait de la nature unitaire de cette importation de donnée).
 
-
-| Table access | Contenu | Nom du fichier d'export |
+| Table ACCESS | Contenu | Nom du fichier d'export |
 |---|---|---|
 | TTheme | Thèmes de formation | Theme.csv |
 | TAction | Actions de formation | Action.csv |
@@ -75,3 +76,5 @@ Il faudra déposer ces fichiers dans le répertoire `upload/Source700_020922` à
 _**TODO : mieux positionner ce répertoire.**_
 
 Il est à noter que seule ces extractions sont utilisée dans Mes Formations mais que la même méthode peut être utilisée pour les autres données de LAGAF. Mais que l'exploitation de ces données n'est pas pour le moment proposée par Mes Formations (et demandera du développement complémentaire).
+
+## CSV vers EMC2/Mes Formations
