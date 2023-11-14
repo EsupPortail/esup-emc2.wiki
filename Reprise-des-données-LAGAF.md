@@ -81,7 +81,7 @@ Il est à noter que seule ces extractions sont utilisée dans Mes Formations mai
 
 Une fois les données exportées et bien positionnées dans l'arborescence, il faut appeler une ensemble de route dans EMC2 afin de réaliser l'importation. Attention, ces routes doivent être appelées dans l'ordre et peuvent être longue à traiter (penser à augmenter le _timeout_ de votre serveur web).
 
-Voici l'odre des appels à réaliser
+Voici l'ordre des appels à réaliser
 1. https://mon-instance-emc2.mon-univ.fr/import-lagaf/theme  (exploitera l'export Theme.csv et remplira la table `formation_theme`)
 2. https://mon-instance-emc2.mon-univ.fr/import-lagaf/action (exploitera l'export Action.csv et remplira la table `formation`)
 3. https://mon-instance-emc2.mon-univ.fr/import-lagaf/session (exploitera l'export Session.csv et remplira la table `formation_instance`)
