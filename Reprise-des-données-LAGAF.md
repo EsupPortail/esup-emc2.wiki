@@ -60,25 +60,18 @@ Pour chacune des tables lister ci-dessus, il est nécessaire de réaliser une ex
 
 
 | Table access | Contenu | Nom du fichier d'export |
-|---|---|
-| TTheme | thèmes de formation | Theme.csv |
-| TAction | actions de formation | Action.csv |
-| TTheme | Theme.csv |
-| TTheme | Theme.csv |
-| TTheme | Theme.csv |
-
-Parmi celle-ci nous utiliserons les tables : 
-- `TTheme` : contient les thèmes de formation
-- `TAction` : contient les actions de formation
-- `TSession` : contient les sessions de formation
-- `TSéance` : contient les séances d'une session
-- `TPlage` : contient les plages d'une séance
-- `TStagiaire` : contient les stagiaires
-- `TInscription` : contient les inscriptions
-- `TPrésence` : contient les présences
+|---|---|---|
+| TTheme | Thèmes de formation | Theme.csv |
+| TAction | Actions de formation | Action.csv |
+| TSession | Sessions de formation | Session.csv |
+| TSéance | Séances de formation | Seance.csv |
+| TPlage | Plage des séances | Plage.csv |
+| TStagiaire | Stagiaires | Stagiaire.csv |
+| TInscription | Inscriptions | Inscription.csv |
+| TPrésence | Présences | Presence.csv |
 
 Il faudra déposer ces fichiers dans le répertoire `upload/Source700_020922` à la racine de projet.
 
 _**TODO : mieux positionner ce répertoire.**_
 
-
+Il est à noter que seule ces extractions sont utilisée dans Mes Formations mais que la même méthode peut être utilisée pour les autres données de LAGAF. Mais que l'exploitation de ces données n'est pas pour le moment proposée par Mes Formations (et demandera du développement complémentaire).
