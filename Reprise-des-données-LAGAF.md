@@ -36,7 +36,7 @@ Parmi celle-ci nous utiliserons les tables :
 - `TInscription` : contient les inscriptions
 - `TPrésence` : contient les présences
 
-## Transformer une table en csv
+## Transformer une table en csv
 
 En utilisant `mdb-export` il est possible de réaliser l'exportation d'une table en un fichier csv (qui sera lu par EMC2 ensuite).
 
@@ -62,5 +62,10 @@ Pour enregistrer cet export, il suffit de rediriger la sortie standard dans un f
 ```bash
 user@machine:~$ mdb-export Source700.mdb TTheme > Theme.csv
 ```
+
+# Importer les données LAGAF dans EMC2/Mes Formations
+
+Pour chacune des tables lister ci-dessus, il est nécessaire de réaliser une extraction et de sauvegarder celle-ci dans un fichier `csv` (bien nommé, car EMC2 ne permet pas de paramétrer le nom de ces fichiers du fait de la nature unitaire de cette importation de donnée).
+
 
 
