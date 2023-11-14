@@ -34,5 +34,5 @@ L'installation de EMC2 se chargera d'installer Laminas.
 
 * **Quelle version de PostGreSQL utilisée ?**
 
-EMC2 n'utilise pas de chose particulière et devrai pouvoir fonctionner sur les instances récentes de PostGreSQL. 
-Pour repère à UCN la version utilisé est la version 13.
+EMC2 n'utilise pas de chose particulière et devrait pouvoir fonctionner sur les instances récentes de PostGreSQL. 
+Pour repère à UCN la version utilisée est la version 13.
