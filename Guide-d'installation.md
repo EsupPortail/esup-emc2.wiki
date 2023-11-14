@@ -18,5 +18,15 @@ L'installation de PHP8 et des modules/extensions se fait directement avec le ges
 ```bash
 apt install php-fpm
 
-apt install php8.0-bcmath php8.0-intl php8.0-ldap php8.0-xml php8.0-mbstring php8.0-gd php8.0-curl php8.0-pgsql
+apt install php8.2-bcmath php8.2-intl php8.2-ldap php8.2-xml php8.2-mbstring php8.2-gd php8.2-curl php8.2-pgsql
+```
+
+# Récupération du dépôt 
+
+La prochaine étape consiste à cloner le dépôt.
+
+```bash
+cd /var/www
+git clone ...
+mv emc2 html
 ```
