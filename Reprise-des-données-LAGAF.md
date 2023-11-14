@@ -87,5 +87,5 @@ Voici l'odre des appels à réaliser
 3. https://mon-instance-emc2.mon-univ.fr/import-lagaf/session (exploitera l'export Session.csv et remplira la table `formation_instance`)
 4. https://mon-instance-emc2.mon-univ.fr/import-lagaf/seance (exploitera l'export Seance.csv et Plage.csv et remplira la table `formation_seance`)
 5. https://mon-instance-emc2.mon-univ.fr/import-lagaf/stagiaire (exploitera l'export Stagiaire.csv et remplira la table `lagaf_stagiaire` qui fera linker entre les données lagafs et les agent·es connu·es)
-6. https://mon-instance-emc2.mon-univ.fr/import-lagaf/inscription
-7. https://mon-instance-emc2.mon-univ.fr/import-lagaf/presence
+6. https://mon-instance-emc2.mon-univ.fr/import-lagaf/inscription (exploitera l'export Inscription.csv et remplira la table `formation_instance_inscrit`)
+7. https://mon-instance-emc2.mon-univ.fr/import-lagaf/presence (exploitera l'export Presence.csv et remplira la table `formation_presence`)
