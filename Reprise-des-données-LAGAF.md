@@ -26,15 +26,6 @@ En utilisant `mdb-tables` sur l'extraction du modèles ACCESS, on obtient le lis
 user@machine:~$ mdb-tables Source700.mdb 
 fl0010TablesParameters TAction TAnimation TAnneeCongé TBap TBudgetEffectif TCharges TDemande TDemandeCF TDemandeEnLigne TDiplôme TDomaine TEmployeur TEtablisst TInscription TIntervenant TLieu TNatureContrat TPlage TPrésence TPrestataire TPrestation TService TServiceUtilisateur TSession TSpécialisation TSpécialité TStagiaire TStatFP_Tab2 TStatFPTab5 TStatFPTab5_CFCB TStatut1 TStatut2 TStatut3 TStatut3_3_lignes TStatut3_maj TStatutPrestataire TTableStatFP TTarifHoraire TThemeHygieneSecu TTypeFormation fl0020DatabaseUpdates TComposante TSéance TSpécialitéBap TStatut2_maj TTheme
 ```
-Parmi celle-ci nous utiliserons les tables : 
-- `TTheme` : contient les thèmes de formation
-- `TAction` : contient les actions de formation
-- `TSession` : contient les sessions de formation
-- `TSéance` : contient les séances d'une session
-- `TPlage` : contient les plages d'une séance
-- `TStagiaire` : contient les stagiaires
-- `TInscription` : contient les inscriptions
-- `TPrésence` : contient les présences
 
 ## Transformer une table en csv
 
@@ -67,5 +58,27 @@ user@machine:~$ mdb-export Source700.mdb TTheme > Theme.csv
 
 Pour chacune des tables lister ci-dessus, il est nécessaire de réaliser une extraction et de sauvegarder celle-ci dans un fichier `csv` (bien nommé, car EMC2 ne permet pas de paramétrer le nom de ces fichiers du fait de la nature unitaire de cette importation de donnée).
 
+
+| Table access | Contenu | Nom du fichier d'export |
+|---|---|
+| TTheme | thèmes de formation | Theme.csv |
+| TAction | actions de formation | Action.csv |
+| TTheme | Theme.csv |
+| TTheme | Theme.csv |
+| TTheme | Theme.csv |
+
+Parmi celle-ci nous utiliserons les tables : 
+- `TTheme` : contient les thèmes de formation
+- `TAction` : contient les actions de formation
+- `TSession` : contient les sessions de formation
+- `TSéance` : contient les séances d'une session
+- `TPlage` : contient les plages d'une séance
+- `TStagiaire` : contient les stagiaires
+- `TInscription` : contient les inscriptions
+- `TPrésence` : contient les présences
+
+Il faudra déposer ces fichiers dans le répertoire `upload/Source700_020922` à la racine de projet.
+
+_**TODO : mieux positionner ce répertoire.**_
 
 
