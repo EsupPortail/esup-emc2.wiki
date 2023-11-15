@@ -31,7 +31,7 @@ On aura besoin de composer pour la récupération des bibliothèques php
 apt install composer
 ```
 
-# Récupération du dépôt 
+# Récupération du dépôt et des bibliothèques associées
 
 La prochaine étape consiste à cloner le dépôt.
 
@@ -40,3 +40,17 @@ user@serveur:~$ cd /var/www
 user@serveur:/var/www$ git clone https://github.com/EsupPortail/esup-emc2.git
 user@serveur:/var/www$ mv emc2 html
 ```
+
+Le fichier `composer.json` contient la liste des bibliothèques nécessaire à EMC2.
+Elle s'installe grace à `composer`.
+
+```bash
+user@serveur:/var/www$ cd html
+user@serveur:/var/www/html$ composer install
+```
+
+# Récupération et configuration
+
+BDD
+MAIL
+
