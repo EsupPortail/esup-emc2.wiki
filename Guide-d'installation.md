@@ -25,6 +25,12 @@ On aura besoin de git pour la récupération du dépôt et les futures mises à 
 apt install git
 ```
 
+On aura besoin de composer pour la récupération des bibliothèques php
+
+```bash
+apt install composer
+```
+
 # Récupération du dépôt 
 
 La prochaine étape consiste à cloner le dépôt.
