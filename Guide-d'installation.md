@@ -16,19 +16,20 @@ EMC2 n'a pas été testée sous ces autres systèmes d'exploitations.
 L'installation de PHP8 et des modules/extensions se fait directement avec le gestionnaire de paquet de la distribution utilisée ; dans le cas de `debian` il s'agit de `apt`.
 
 ```bash
-apt install php-fpm
-apt install php8.2-bcmath php8.2-intl php8.2-ldap php8.2-xml php8.2-mbstring php8.2-gd php8.2-curl php8.2-pgsql
+user@serveur:/var/www/html$ apt install php-fpm
+user@serveur:/var/www/html$ apt install php8.2-bcmath php8.2-intl php8.2-ldap php8.2-xml php8.2-mbstring php8.2-gd php8.2-curl php8.2-pgsql
 ```
 On aura besoin de git pour la récupération du dépôt et les futures mises à jour
 
 ```bash
-apt install git
+user@serveur:~$ apt install git
 ```
 
 On aura besoin de composer pour la récupération des bibliothèques php
 
 ```bash
-apt install composer
+user@serveur:~$ apt install composer
+user@serveur:~$ composer self-update --2.2
 ```
 
 # Récupération du dépôt et des bibliothèques associées
@@ -47,8 +48,6 @@ Elle s'installe grace à `composer`.
 ```bash
 user@serveur:/var/www$ cd html
 user@serveur:/var/www/html$ composer install
-user@serveur:/var/www/html$ composer self-update --2.2
-
 ```
 
 # Récupération et configuration
