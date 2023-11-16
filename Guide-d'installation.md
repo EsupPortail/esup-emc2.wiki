@@ -47,6 +47,8 @@ Elle s'installe grace à `composer`.
 ```bash
 user@serveur:/var/www$ cd html
 user@serveur:/var/www/html$ composer install
+user@serveur:/var/www/html$ composer self-update --2.2
+
 ```
 
 # Récupération et configuration
