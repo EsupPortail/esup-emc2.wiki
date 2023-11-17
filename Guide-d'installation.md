@@ -52,13 +52,29 @@ user@serveur:/var/www/html$ composer install
 
 # Configuration des différentes bibliothèques
 
-## Configuration de l'envoi des courriers électroniques
+## Configuration des BDD
 
-La configuration des paramètre passe par le fichier unicaen-mail.local.php.
+La configuration de l'envoi des courriers électroniques passe par le fichier database.local.php.
 Il est nécessaire de récupérer la configuration et d'adapter celle-ci.
 
 ```bash
-user@serveur:/var/www/html$ scp vendor/unicaen/mail/config/unicaen-mail.local.php.dist config/autoload/unicaen-mail.local.php
+user@serveur:/var/www/html$ cp config/autoload/database.local.php.dist config/autoload/database.local.php
+```
+
+Il y a deux connexions à paramétrer :
+- la connexion à la base de données de EMC2 `orm_default`
+- la connexion à la base de données du concentrateur de données ou SIRH `orm_octopus`
+Pour la configuration, il est nécessaire de préciser le serveur, la base, l'utilisateur et le mot de passe dans les clefs correspondantes.
+
+**N.B.** : à un moment dans le "futur", orm_octopus sera renommé orm_rh
+
+## Configuration de l'envoi des courriers électroniques
+
+La configuration de l'envoi des courriers électroniques passe par le fichier unicaen-mail.local.php.
+Il est nécessaire de récupérer la configuration et d'adapter celle-ci.
+
+```bash
+user@serveur:/var/www/html$ cp vendor/unicaen/mail/config/unicaen-mail.local.php.dist config/autoload/unicaen-mail.local.php
 ```
 
 Dans ce fichier, on retrouve :
@@ -88,6 +104,8 @@ Chaque "bloc" de comportement est composé comme suit :
 
 **N.B.** : Attention EMC2 peut envoyé beaucoup de mail ; notamment lors des campagne d'entretien professionnel. Il est nécessaire de white-lister l'adresse électronique d'expédition des courriers électroniques.
 
-BDD
+TODO
+Autres configurations
+Construire la db
 
 
