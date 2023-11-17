@@ -65,17 +65,29 @@ Dans ce fichier, on retrouve :
 1. le paramètrage sur SMTP ; 
 2. le paramètrage du comportement de m'envoi des courriers électronique.
 
-La configuration du SMTP passe par la clef 'transport_options'
+La configuration du SMTP passe par la clef `transport_options`
 ```php
-        'transport_options' => [
-            'host' => 'smtp.mon-etablissement.fr',
-            'port' => 25,
-        ],
+'transport_options' => [
+    'host' => 'smtp.mon-etablissement.fr',
+    'port' => 25,
+],
 ```
 
+La configuration du comportement par la clef `module`. 
+On retrouve deux sous-clefs: 
+1. la clef `default` qui régit le comportement par défaut (et de la partie EMC2)
+2. la clef `Formation` qui régit le comportement de la partie Mes-Formations
 
+Chaque "bloc" de comportement est composé comme suit :
+- `do_not_send` si à `true` aucun courrier n'est envoyé
+- `redirect` si à `true` alors les courriers seront tous redirigés vers les adresses de la clef `redirect_to`
+- `redirect_to` est un tableau d'adresse électronique vers qui les courriers seront redirigés (la virgule est le séparateur)
+- `subject_prefix` est le préfixe des sujets des courriers (si la valeur est 'EMC2' alors les sujet seront "[EMC2] Mon sujet de courrier"
+- `from_name` est le nom de l'expéditeur
+- `from_email` est l'adresse électronique de l'expéditeur
 
+**N.B.** : Attention EMC2 peut envoyé beaucoup de mail ; notamment lors des campagne d'entretien professionnel. Il est nécessaire de white-lister l'adresse électronique d'expédition des courriers électroniques.
 
 BDD
-MAIL
+
 
