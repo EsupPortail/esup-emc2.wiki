@@ -66,7 +66,7 @@ Il y a deux connexions à paramétrer :
 - la connexion à la base de données du concentrateur de données ou SIRH `orm_octopus`
 Pour la configuration, il est nécessaire de préciser le serveur, la base, l'utilisateur et le mot de passe dans les clefs correspondantes.
 
-**N.B.** : à un moment dans le "futur", orm_octopus sera renommé orm_rh
+**N.B.** : à un moment dans le "futur", `orm_octopus` sera renommé `orm_rh`
 
 ## Configuration de l'envoi des courriers électroniques
 
