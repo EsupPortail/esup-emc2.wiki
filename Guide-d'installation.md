@@ -39,7 +39,7 @@ La prochaine étape consiste à cloner le dépôt.
 ```bash
 user@serveur:~$ cd /var/www
 user@serveur:/var/www$ git clone https://github.com/EsupPortail/esup-emc2.git
-user@serveur:/var/www$ mv emc2 html
+user@serveur:/var/www$ mv esup-emc2 html
 ```
 
 Le fichier `composer.json` contient la liste des bibliothèques nécessaire à EMC2.
