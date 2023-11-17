@@ -50,7 +50,31 @@ user@serveur:/var/www$ cd html
 user@serveur:/var/www/html$ composer install
 ```
 
-# Récupération et configuration
+# Configuration des différentes bibliothèques
+
+## Configuration de l'envoi des courriers électroniques
+
+La configuration des paramètre passe par le fichier unicaen-mail.local.php.
+Il est nécessaire de récupérer la configuration et d'adapter celle-ci.
+
+```bash
+user@serveur:/var/www/html$ scp vendor/unicaen/mail/config/unicaen-mail.local.php.dist config/autoload/unicaen-mail.local.php
+```
+
+Dans ce fichier, on retrouve :
+1. le paramètrage sur SMTP ; 
+2. le paramètrage du comportement de m'envoi des courriers électronique.
+
+La configuration du SMTP passe par la clef 'transport_options'
+```php
+        'transport_options' => [
+            'host' => 'smtp.mon-etablissement.fr',
+            'port' => 25,
+        ],
+```
+
+
+
 
 BDD
 MAIL
