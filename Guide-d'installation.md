@@ -113,7 +113,10 @@ Ces scripts créent les tables et réalisent des insertions à minima dans les t
 
 Il est à noter que dans la mesure du possible un export `dot` et `png` seront réalisés afin de pouvoir visualiser le modèle de données.
 
-## 001 - Les bibliothèques UniCaen
+## 001 - Les bibliothèques UniCaen [documentation/SQL/001_BIBLIOTHEQUE_UNICAEN.sql]
+
+Contient toutes les tables associées aux bibliothèques utilisées par EMC2/MesFormations.
+![001_BIBLIOTHEQUE_UNICAEN](https://github.com/EsupPortail/esup-emc2/assets/145752801/ba1798ad-5d11-43c7-bc5a-651235c320be)
 
 
 
