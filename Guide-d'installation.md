@@ -106,6 +106,15 @@ Chaque "bloc" de comportement est composé comme suit :
 
 # Construire et pré-remplir le schéma de la base de données
 
+Le répertoire `documentation/SQL` stocke les scripts de créations de la base de données de EMC2/MesFormations.
+Il est important de les exécuter dans l'ordre alphabétique.
+
+Ces scripts créent les tables et réalisent des insertions à minima dans les tables.
+
+Il est à noter que dans la mesure du possible un export `dot` et `png` seront réalisés afin de pouvoir visualiser le modèle de données.
+
+## 001 - Les bibliothèques UniCaen
+
 
 
 TODO
