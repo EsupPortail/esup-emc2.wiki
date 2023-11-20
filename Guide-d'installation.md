@@ -104,6 +104,10 @@ Chaque "bloc" de comportement est composé comme suit :
 
 **N.B.** : Attention EMC2 peut envoyé beaucoup de mail ; notamment lors des campagne d'entretien professionnel. Il est nécessaire de white-lister l'adresse électronique d'expédition des courriers électroniques.
 
+# Construire et pré-remplir le schéma de la base de données
+
+
+
 TODO
 Autres configurations
 Construire la db
