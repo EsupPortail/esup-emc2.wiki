@@ -123,7 +123,18 @@ Contient toutes les tables associées aux bibliothèques utilisées par EMC2/Mes
 Contient toutes les tables associées aux carrières
 ![002_CARRIERE](https://github.com/EsupPortail/esup-emc2/assets/145752801/8be2ebfd-2129-4fa2-a54a-92910daed255)
 
-
+TODO
+1. Agent
+2. Entretien Professionnel
+3. Element
+4. Fiche Métier
+5. Fiche Poste
+6. Fichier (à regrouper dans bibliothèque)
+7. Formation
+8. Mission specifique
+9. Mission principale
+10. Structure
+11. Metier
 
 TODO
 Autres configurations
