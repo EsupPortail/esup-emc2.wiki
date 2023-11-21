@@ -128,14 +128,19 @@ Contient toutes les tables associées aux carrières
 Contient toutes les tables associées aux métiers
 ![003_METIER](https://github.com/EsupPortail/esup-emc2/assets/145752801/516dcaec-52fd-48be-b30e-e9a76a29be73)
 
+## 004 - Les éléments décrivant les métiers [documentation/SQL/004_ELEMENT.sql]
+
+Contient toutes les tables associées aux applications et compétences 
+![004_ELEMENT](https://github.com/EsupPortail/esup-emc2/assets/145752801/4a9b93fa-ebdc-49d1-aa1e-2fe62c24f907)
+
 
 TODO
 1. Agent
 2. Entretien Professionnel
-3. Element
 4. Fiche Métier
 5. Fiche Poste
 6. Fichier (à regrouper dans bibliothèque)
+6. Configuration
 7. Formation
 8. Mission specifique
 9. Mission principale
