@@ -123,6 +123,12 @@ Contient toutes les tables associées aux bibliothèques utilisées par EMC2/Mes
 Contient toutes les tables associées aux carrières
 ![002_CARRIERE](https://github.com/EsupPortail/esup-emc2/assets/145752801/8be2ebfd-2129-4fa2-a54a-92910daed255)
 
+## 003 - Les éléments décrivant les métiers [documentation/SQL/003_METIER.sql]
+
+Contient toutes les tables associées aux métiers
+![003_METIER](https://github.com/EsupPortail/esup-emc2/assets/145752801/516dcaec-52fd-48be-b30e-e9a76a29be73)
+
+
 TODO
 1. Agent
 2. Entretien Professionnel
@@ -134,7 +140,6 @@ TODO
 8. Mission specifique
 9. Mission principale
 10. Structure
-11. Metier
 
 TODO
 Autres configurations
