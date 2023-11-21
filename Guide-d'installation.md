@@ -121,7 +121,7 @@ Contient toutes les tables associées aux bibliothèques utilisées par EMC2/Mes
 ## 002 - Les éléments décrivant les carrières [documentation/SQL/002_CARRIERE.sql]
 
 Contient toutes les tables associées aux carrières
-![002_CARRIERE](https://github.com/EsupPortail/esup-emc2/assets/145752801/8be2ebfd-2129-4fa2-a54a-92910daed255)
+![002_CARRIERE](https://github.com/EsupPortail/esup-emc2/assets/145752801/fe1286c2-067a-4abd-83b4-d52a8d0d75e6)
 
 ## 003 - Les éléments décrivant les métiers [documentation/SQL/003_METIER.sql]
 
