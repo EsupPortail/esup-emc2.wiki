@@ -133,6 +133,11 @@ Contient toutes les tables associées aux métiers
 Contient toutes les tables associées aux applications et compétences 
 ![004_ELEMENT](https://github.com/EsupPortail/esup-emc2/assets/145752801/4a9b93fa-ebdc-49d1-aa1e-2fe62c24f907)
 
+## 005 - Les éléments décrivant les missions [documentation/SQL/005_MISSION.sql]
+
+Contient toutes les tables associées aux missions principales ou spécifiques 
+![005_MISSION](https://github.com/EsupPortail/esup-emc2/assets/145752801/effef4a6-01f9-4492-9b0a-8c88d5469d0f)
+
 
 TODO
 1. Agent
@@ -142,8 +147,6 @@ TODO
 6. Fichier (à regrouper dans bibliothèque)
 6. Configuration
 7. Formation
-8. Mission specifique
-9. Mission principale
 10. Structure
 
 TODO
