@@ -141,18 +141,18 @@ Contient toutes les tables associées aux missions principales ou spécifiques
 ## 006 - Les éléments décrivant les fiches métiers [documentation/SQL/006_FICHE_METIER.sql]
 
 Contient toutes les tables associées aux fiches métiers
-![006_FICHEMETIER](https://github.com/EsupPortail/esup-emc2/assets/145752801/1d35edf9-3db8-4adb-98e5-7b9a9c7f40a7)
+![006_FICHEMETIER](https://github.com/EsupPortail/esup-emc2/assets/145752801/2488cecc-fdc7-4b8d-af1e-a722672db859)
 
 
 TODO
 1. Agent
 2. Entretien Professionnel
-4. Fiche Métier
 5. Fiche Poste
-6. Fichier (à regrouper dans bibliothèque)
-6. Configuration
 7. Formation
 10. Structure
+
+6. Fichier (à regrouper dans bibliothèque)
+6. Configuration (à regrouper dans bibliothèque)
 
 TODO
 Autres configurations
