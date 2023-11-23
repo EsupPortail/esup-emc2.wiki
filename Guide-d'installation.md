@@ -116,7 +116,8 @@ Il est à noter que dans la mesure du possible un export `dot` et `png` seront r
 ## 001 - Les bibliothèques UniCaen [documentation/SQL/001_BIBLIOTHEQUE_UNICAEN.sql]
 
 Contient toutes les tables associées aux bibliothèques utilisées par EMC2/MesFormations.
-![001_BIBLIOTHEQUE_UNICAEN](https://github.com/EsupPortail/esup-emc2/assets/145752801/ba1798ad-5d11-43c7-bc5a-651235c320be)
+![001_BIBLIOTHEQUE_UNICAEN](https://github.com/EsupPortail/esup-emc2/assets/145752801/dc36e8e4-e156-477e-8032-7247bcc9a731)
+
 
 ## 002 - Les éléments décrivant les carrières [documentation/SQL/002_CARRIERE.sql]
 
