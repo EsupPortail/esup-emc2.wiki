@@ -153,14 +153,19 @@ Pas encore stabilisé
 Contient toutes les tables associées aux structures
 ![008_STRUCTURE](https://github.com/EsupPortail/esup-emc2/assets/145752801/6417ecd9-aa83-4665-a6fc-3fb5abdee118)
 
+009 - Les éléments décrivant les agents -- PARTIE 2 -- [documentation/SQL/009_AGENT_PART2.sql]
+
+Pas encore stabilisé
+![009_AGENT_PART2](https://github.com/EsupPortail/esup-emc2/assets/145752801/bfe3c500-11ac-4a50-a5de-a934d78fe509)
+
+
 TODO
-1. Agent
 2. Entretien Professionnel
 5. Fiche Poste
 7. Formation
 
 
-6. Fichier (à regrouper dans bibliothèque)
+
 6. Configuration (à regrouper dans bibliothèque)
 
 TODO
