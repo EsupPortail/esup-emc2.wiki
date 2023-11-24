@@ -212,6 +212,8 @@ FROM unicaen_utilisateur_user u
 JOIN unicaen_utilisateur_role r ON true
 WHERE u.username='login' AND r.role_id='Administrateur·trice technique';
 ```
+Pour les autres utilisateurs et administrateurs, il est recommandé de passer par l'interface "Administration > Utilisateur"
 
+**N.B. :** La plupart des rôles sont automatiques et seront attribués par l'application (par exemple les rôles Agent, Responsable de structure, ...). Le listing et le type des différents rôles peuvent être consulté dans l'interface "Administration > Rôle"
 
 
