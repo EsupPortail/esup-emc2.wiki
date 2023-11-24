@@ -179,11 +179,39 @@ Pas encore stabilisé
 013 - Configuration en ligne d'élément [documentation/SQL/013_CONFIGURATION.sql]
 ![013_CONFIGURATION](https://github.com/EsupPortail/esup-emc2/assets/145752801/67c63687-312a-4832-b3f4-71028844cf65)
 
-7. Formation
-6. Configuration (à regrouper dans bibliothèque)
+# Bootstrapping
 
-TODO
-Autres configurations
-Construire la db
+## Donner tous les privilèges à l'administrateur technique
+
+```sql
+TRUNCATE TABLE unicaen_privilege_privilege_role_linker;
+INSERT INTO unicaen_privilege_privilege_role_linker (privilege_id, role_id)
+WITH d(privilege_id) AS (
+    SELECT id FROM unicaen_privilege_privilege
+)
+SELECT d.privilege_id, cp.id
+FROM d
+JOIN unicaen_utilisateur_role cp ON cp.role_id = 'Administrateur·trice technique'
+;
+```
+
+Pour les autres rôles et affiner les privilèges, il est recommander ensuite de passer par l'interface graphique "Administrion > Privilèges"
+
+## Ajouter hors de l'interface un utilisateur, le nommer administrateur technio
+
+```sql
+INSERT INTO unicaen_utilisateur_user (username, display_name, email, password, state) VALUES ('login', 'Nom à afficher', 'adresse.electronique@mon-etablissement.fr', 'ldap', true);
+```
+
+**N.B. :** Ici ldap est utilisé pour les deux mode d'authentification `ldap` et `cas`.
+
+```sql
+INSERT INTO unicaen_utilisateur_role_linker (user_id, role_id)
+SELECT u.id AS user_id, r.id AS role_id
+FROM unicaen_utilisateur_user u
+JOIN unicaen_utilisateur_role r ON true
+WHERE u.username='login' AND r.role_id='Administrateur·trice technique';
+```
+
 
 
