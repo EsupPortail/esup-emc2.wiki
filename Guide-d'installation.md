@@ -161,16 +161,25 @@ Pas encore stabilisé
 010 - Les éléments décrivant les fiches de postes [documentation/SQL/010_FICHEPOSTE.sql]
 
 Pas encore stabilisé
-![010_FICHEPOSTE](https://github.com/EsupPortail/esup-emc2/assets/145752801/73549083-8f92-4c42-accf-a4c93965a715)
+![010_FICHEPOSTE](https://github.com/EsupPortail/esup-emc2/assets/145752801/bc6b3680-9ee4-416e-838d-5e70d7c7b6f8)
 
-TODO
-2. Entretien Professionnel
 
+011 - Les éléments décrivant les entretiens professionnels [documentation/SQL/011_ENTRETIENPROFESSIONNEL.sql]
+
+Pas encore stabilisé
+![011_ENTRETIENPROFESSIONNEL](https://github.com/EsupPortail/esup-emc2/assets/145752801/1529fe98-ffab-498c-892b-0dc70e6fd443)
+
+
+012 - Les éléments liés aux formations [documentation/SQL/012_FORMATION.sql]
+
+Pas encore stabilisé
+![012_FORMATION](https://github.com/EsupPortail/esup-emc2/assets/145752801/da8652d2-5fc2-41fa-842f-02ec21804efe)
+
+
+013 - Configuration en ligne d'élément [documentation/SQL/013_CONFIGURATION.sql]
+![013_CONFIGURATION](https://github.com/EsupPortail/esup-emc2/assets/145752801/67c63687-312a-4832-b3f4-71028844cf65)
 
 7. Formation
-
-
-
 6. Configuration (à regrouper dans bibliothèque)
 
 TODO
