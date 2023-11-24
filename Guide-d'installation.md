@@ -144,13 +144,21 @@ Contient toutes les tables associées aux missions principales ou spécifiques
 Contient toutes les tables associées aux fiches métiers
 ![006_FICHEMETIER](https://github.com/EsupPortail/esup-emc2/assets/145752801/2488cecc-fdc7-4b8d-af1e-a722672db859)
 
+## 007 - Les éléments décrivant les agents -- PARTIE 1 --  [documentation/SQL/007_AGENT_PART1.sql]
+
+Pas encore stabilisé
+
+## 008 - Les éléments décrivant les structures [documentation/SQL/008_STRUCTURE.sql]
+
+Contient toutes les tables associées aux structures
+![008_STRUCTURE](https://github.com/EsupPortail/esup-emc2/assets/145752801/6417ecd9-aa83-4665-a6fc-3fb5abdee118)
 
 TODO
 1. Agent
 2. Entretien Professionnel
 5. Fiche Poste
 7. Formation
-10. Structure
+
 
 6. Fichier (à regrouper dans bibliothèque)
 6. Configuration (à regrouper dans bibliothèque)
