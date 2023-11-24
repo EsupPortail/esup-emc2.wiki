@@ -158,10 +158,15 @@ Contient toutes les tables associées aux structures
 Pas encore stabilisé
 ![009_AGENT_PART2](https://github.com/EsupPortail/esup-emc2/assets/145752801/bfe3c500-11ac-4a50-a5de-a934d78fe509)
 
+010 - Les éléments décrivant les fiches de postes [documentation/SQL/010_FICHEPOSTE.sql]
+
+Pas encore stabilisé
+![010_FICHEPOSTE](https://github.com/EsupPortail/esup-emc2/assets/145752801/73549083-8f92-4c42-accf-a4c93965a715)
 
 TODO
 2. Entretien Professionnel
-5. Fiche Poste
+
+
 7. Formation
 
 
