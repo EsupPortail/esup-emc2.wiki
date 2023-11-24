@@ -104,6 +104,27 @@ Chaque "bloc" de comportement est composé comme suit :
 
 **N.B.** : Attention EMC2 peut envoyé beaucoup de mail ; notamment lors des campagne d'entretien professionnel. Il est nécessaire de white-lister l'adresse électronique d'expédition des courriers électroniques.
 
+## Paramétrage de l'authentification
+
+L'authentification est à paramétrer par le biais de trois fichiers : 
+1. `config/autoload/unicaen-ldap.local.php` paramètrage de l'accés au LDAP
+2. `config/autoload/unicaen-authentification.local.php` paramètrage des mode d'authentification
+3. `config/autoload/unicaen-app.local.php` paramètrage complémentaire (et parfois redondant qui sera améliorée dans les prochaines versions)
+
+### Tout d'abord renommé les fichiers dist
+```bash 
+user@serveur:/var/www/html$ mv config/autoload/unicaen-ldap.local.php.dist config/autoload/unicaen-ldap.local.php
+user@serveur:/var/www/html$ mv config/autoload/unicaen-authentification.local.php.dist config/autoload/unicaen-authentification.local.php
+user@serveur:/var/www/html$ mv config/autoload/unicaen-app.local.php.dist config/autoload/unicaen-app.local.php
+```
+
+### Paramétrage dans le fichier `config/autoload/unicaen-ldap.local.php`
+
+### Paramétrage dans le fichier `config/autoload/unicaen-authentification.local.php`
+
+### Paramétrage dans le fichier `config/autoload/unicaen-app.local.php`
+
+
 # Construire et pré-remplir le schéma de la base de données
 
 Le répertoire `documentation/SQL` stocke les scripts de créations de la base de données de EMC2/MesFormations.
