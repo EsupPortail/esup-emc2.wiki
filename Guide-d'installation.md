@@ -130,7 +130,53 @@ Attention en fonction des identifiants de l'établissement à dé-commenter la b
 
 ### Paramétrage dans le fichier `config/autoload/unicaen-authentification.local.php`
 
+Dans ce fichier, il est question de paramètrer le mode d'authentification parmi : CAS, LDAP (et compte local), et shibboleth (pas de test réalisée ici pour le moment).
+
+L'activation de CAS passe par la déclaration du serveur à contact 
+```php
+'cas' => [
+    // laisser vide si pas de cas
+    'connection' => [
+        'default' => [
+            'params' => [
+                'hostname' => 'cas.XXXX.fr',
+                'port'     => XXX,
+                'version'  => "2.0",
+                'uri'      => "",
+                'debug'    => false,
+            ],
+        ],
+    ],
+    'form_skip' => true,
+],
+```
+
+**N.B. :** form_skip permet d'éviter le formulaire d'identification si l'utilisateur a déjà un jeton d'identification valide
+
+L'activation de LDAP passe par le fait de positionner la variable `enable` à true de même pour les comptes locaux `db`.
+```php
+'local' => [
+    'order' => 2,
+    'enabled' => true,
+    'description' => "Utilisez ce formulaire si vous possédez un compte LDAP établissement ou un compte local dédié à l'application.",
+    'db' => [
+        // doit être activé pour que l'usurpation fonctionne (cf. Authentication/Storage/Db::read()) :-/
+        'enabled' => true,
+    ],
+    'ldap' => [
+        'enabled' => true,
+        'username' => XXX,
+    ],
+],
+```
+
+Pour la partie shibboleth sera décrite plus tard.
+
+Dans ce même fichier il est possible de déclarer les login des personnes ayant accès à l'usurpation dans le tableau `usurpation_allowed_usernames`.
+
 ### Paramétrage dans le fichier `config/autoload/unicaen-app.local.php`
+
+Ici l'on retrouve le paramètrage du LDAP (à nouveau)
 
 
 # Construire et pré-remplir le schéma de la base de données
