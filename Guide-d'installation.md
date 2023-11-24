@@ -66,7 +66,7 @@ Il y a deux connexions à paramétrer :
 - la connexion à la base de données du concentrateur de données ou SIRH `orm_octopus`
 Pour la configuration, il est nécessaire de préciser le serveur, la base, l'utilisateur et le mot de passe dans les clefs correspondantes.
 
-**N.B.** : à un moment dans le "futur", `orm_octopus` sera renommé `orm_rh`
+**N.B.** : à un moment dans le "futur", `orm_octopus` sera renommé `orm_sirh`
 
 ## Configuration de l'envoi des courriers électroniques
 
@@ -119,6 +119,14 @@ user@serveur:/var/www/html$ mv config/autoload/unicaen-app.local.php.dist config
 ```
 
 ### Paramétrage dans le fichier `config/autoload/unicaen-ldap.local.php`
+
+Ce paramètrage est assez immédiat ici il s'agit de paramètrer l'accés au ldap pour la récupération d'information sur les utilisateurs connectés.
+
+Attention en fonction des identifiants de l'établissement à dé-commenter la bonne ligne à propos de `accountFilterFormat`.
+
+**N.B: **
+- Pour Caen, il s'agit du `supannEmpId`
+- Pour Aix-Marseille et Rouen, il s'agit de l'`uid`
 
 ### Paramétrage dans le fichier `config/autoload/unicaen-authentification.local.php`
 
