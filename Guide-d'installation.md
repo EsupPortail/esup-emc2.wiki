@@ -116,6 +116,7 @@ L'authentification est à paramétrer par le biais de trois fichiers :
 user@serveur:/var/www/html$ mv config/autoload/unicaen-ldap.local.php.dist config/autoload/unicaen-ldap.local.php
 user@serveur:/var/www/html$ mv config/autoload/unicaen-authentification.local.php.dist config/autoload/unicaen-authentification.local.php
 user@serveur:/var/www/html$ mv config/autoload/unicaen-app.local.php.dist config/autoload/unicaen-app.local.php
+user@serveur:/var/www/html$ mv config/autoload/unicaen-app.local.php.dist config/autoload/unicaen-app.local.php
 ```
 
 ### Paramétrage dans le fichier `config/autoload/unicaen-ldap.local.php`
@@ -177,6 +178,16 @@ Dans ce même fichier il est possible de déclarer les login des personnes ayant
 ### Paramétrage dans le fichier `config/autoload/unicaen-app.local.php`
 
 Ici l'on retrouve le paramètrage du LDAP (à nouveau)
+
+## Paramétrer le comportement des message d'erreur `config/autoload/local.php`
+
+Ce fichier permet de paramètrer l'affichage des différents messages d'erreur.
+
+```bash
+user@serveur:/var/www/html$ mv config/autoload/local.php.dist config/autoload/local.php
+```
+
+Pour le moment ce fichier ne contient que les paramètrages liés aux exceptions et aux "not found"
 
 
 # Construire et pré-remplir le schéma de la base de données
