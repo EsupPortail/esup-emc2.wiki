@@ -302,4 +302,18 @@ Pour les autres utilisateurs et administrateurs, il est recommandé de passer pa
 
 **N.B. :** La plupart des rôles sont automatiques et seront attribués par l'application (par exemple les rôles Agent, Responsable de structure, ...). Le listing et le type des différents rôles peuvent être consulté dans l'interface "Administration > Rôle"
 
+# Finalisation et zone d'échanges de fichiers
 
+Deux répertoires d'échanges de données sont nécessaire : 
+- data/DoctrineORMModule/Proxy qui permettra à Doctrine (ORM) de gérer les données des requètes
+- upload qui sera la zone de dépôt des fichiers
+
+
+```bash
+## DROIT DES REPERTOIRES D ECHANGE
+mkdir -p /var/www/html/data/DoctrineORMModule/Proxy
+chmod 777 /var/www/html/data/DoctrineORMModule/Proxy
+
+mkdir /var/www/html/upload
+chmod 777 /var/www/html/upload
+```
