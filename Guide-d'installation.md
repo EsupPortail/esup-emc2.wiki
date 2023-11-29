@@ -246,11 +246,17 @@ Pas encore stabilisé
 
 ## 010 - Les éléments décrivant les fiches de postes [documentation/SQL/010_FICHEPOSTE.sql]
 
-Contient toutes les tables associées aux fiches de poste
+Contient toutes les tables associées aux fiches de poste et les éléments liés.
+À savoir : 
+- États ;
+- Validations ;
+- Macros et templates ;
+- Privilèges.
+
 ![010_FICHEPOSTE](https://github.com/EsupPortail/esup-emc2/assets/145752801/bc6b3680-9ee4-416e-838d-5e70d7c7b6f8)
 
 
-011 - Les éléments décrivant les entretiens professionnels [documentation/SQL/011_ENTRETIENPROFESSIONNEL.sql]
+## 011 - Les éléments décrivant les entretiens professionnels [documentation/SQL/011_ENTRETIENPROFESSIONNEL.sql]
 
 Dans le script l'on retrouve les tables mais également les éléments liés aux entretien professionnel et campagne.
 À savoir : 
