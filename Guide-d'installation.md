@@ -272,9 +272,18 @@ Ici un modèle des tables associées à cette partie de l'application.
 ![011_ENTRETIENPROFESSIONNEL](https://github.com/EsupPortail/esup-emc2/assets/145752801/1529fe98-ffab-498c-892b-0dc70e6fd443)
 
 
-012 - Les éléments liés aux formations [documentation/SQL/012_FORMATION.sql]
+## 012 - Les éléments liés aux formations [documentation/SQL/012_FORMATION.sql]
 
-Pas encore stabilisé
+Dans le script l'on retrouve les tables mais également les éléments liés aux formations.
+À savoir : 
+- Rôles ;
+- Paramètres ;
+- Macros et templates ;
+- États ;
+- Validations ;
+- Événements ;
+- Privilèges.
+
 ![012_FORMATION](https://github.com/EsupPortail/esup-emc2/assets/145752801/da8652d2-5fc2-41fa-842f-02ec21804efe)
 
 
