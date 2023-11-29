@@ -244,9 +244,9 @@ Contient toutes les tables associées aux structures
 Pas encore stabilisé
 ![009_AGENT_PART2](https://github.com/EsupPortail/esup-emc2/assets/145752801/bfe3c500-11ac-4a50-a5de-a934d78fe509)
 
-010 - Les éléments décrivant les fiches de postes [documentation/SQL/010_FICHEPOSTE.sql]
+## 010 - Les éléments décrivant les fiches de postes [documentation/SQL/010_FICHEPOSTE.sql]
 
-Pas encore stabilisé
+Contient toutes les tables associées aux fiches de poste
 ![010_FICHEPOSTE](https://github.com/EsupPortail/esup-emc2/assets/145752801/bc6b3680-9ee4-416e-838d-5e70d7c7b6f8)
 
 
