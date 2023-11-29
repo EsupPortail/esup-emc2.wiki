@@ -252,7 +252,17 @@ Pas encore stabilisé
 
 011 - Les éléments décrivant les entretiens professionnels [documentation/SQL/011_ENTRETIENPROFESSIONNEL.sql]
 
-Pas encore stabilisé
+Dans le script l'on retrouve les tables mais également les éléments liés aux entretien professionnel et campagne.
+À savoir : 
+- États ;
+- Validations ;
+- Paramètres ;
+- Formulaires ;
+- Macros et templates ;
+- Privilèges ;
+- Événements.
+
+Ici un modèle des tables associées à cette partie de l'application.
 ![011_ENTRETIENPROFESSIONNEL](https://github.com/EsupPortail/esup-emc2/assets/145752801/1529fe98-ffab-498c-892b-0dc70e6fd443)
 
 
