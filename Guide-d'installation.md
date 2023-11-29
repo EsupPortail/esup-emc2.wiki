@@ -342,3 +342,13 @@ chmod 777 /var/www/html/data/DoctrineORMModule/Proxy
 mkdir /var/www/html/upload
 chmod 777 /var/www/html/upload
 ```
+
+# Vérification des données attendues par EMC2/MesFormations
+
+## Vérification de l'installation
+
+Dans le menu `Administration > Vérification de l'installation` on retrouve une interface de contrôle qui vérifie si tous (ou presque) les éléments attendu par un module ou une bibliothèque sont bien en base de donnée.
+
+Un rapide parcours de cette page permet de voir si des manques sont présents
+![Capture d’écran de 2023-11-29 18-26-33](https://github.com/EsupPortail/esup-emc2/assets/145752801/f43a2d6b-be6f-48a6-8329-f1f3a76deb20)
+
