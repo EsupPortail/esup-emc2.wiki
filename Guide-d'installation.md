@@ -352,3 +352,6 @@ Dans le menu `Administration > Vérification de l'installation` on retrouve une 
 Un rapide parcours de cette page permet de voir si des manques sont présents
 ![Capture d’écran de 2023-11-29 18-26-33](https://github.com/EsupPortail/esup-emc2/assets/145752801/f43a2d6b-be6f-48a6-8329-f1f3a76deb20)
 
+**Attention:** 
+Les parties traitement des fonctions et de profil de recrutement sont _in limbo_ et seront indiquée comme non renseigner.
+Les discussions du groupe permettront de savoir si on supprimer ces fonctionnalités actuellement abondonnées
