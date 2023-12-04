@@ -82,13 +82,13 @@ Il est à noter que seule ces extractions sont utilisée dans Mes Formations mai
 Une fois les données exportées et bien positionnées dans l'arborescence, il faut appeler un ensemble de route dans EMC2 afin de réaliser l'importation. Attention, ces routes doivent être appelées dans l'ordre et peuvent être longue à traiter (NB. penser à augmenter le _timeout_ de votre serveur web).
 
 Voici l'ordre des appels à réaliser
-1. https://mon-instance-emc2.mon-univ.fr/import-lagaf/theme  (exploitera l'export Theme.csv et remplira la table `formation_theme`)
-2. https://mon-instance-emc2.mon-univ.fr/import-lagaf/action (exploitera l'export Action.csv et remplira la table `formation`)
-3. https://mon-instance-emc2.mon-univ.fr/import-lagaf/session (exploitera l'export Session.csv et remplira la table `formation_instance`)
-4. https://mon-instance-emc2.mon-univ.fr/import-lagaf/seance (exploitera l'export Seance.csv et Plage.csv et remplira la table `formation_seance`)
-5. https://mon-instance-emc2.mon-univ.fr/import-lagaf/stagiaire (exploitera l'export Stagiaire.csv et remplira la table `lagaf_stagiaire` qui fera linker entre les données lagafs et les agent·es connu·es)
-6. https://mon-instance-emc2.mon-univ.fr/import-lagaf/inscription (exploitera l'export Inscription.csv et remplira la table `formation_instance_inscrit`)
-7. https://mon-instance-emc2.mon-univ.fr/import-lagaf/presence (exploitera l'export Presence.csv et remplira la table `formation_presence`)
+1. https://mon-instance-emc2.mon-univ.fr/importation-lagaf/theme  (exploitera l'export Theme.csv et remplira la table `formation_theme`)
+2. https://mon-instance-emc2.mon-univ.fr/importation-lagaf/action (exploitera l'export Action.csv et remplira la table `formation`)
+3. https://mon-instance-emc2.mon-univ.fr/importation-lagaf/session (exploitera l'export Session.csv et remplira la table `formation_instance`)
+4. https://mon-instance-emc2.mon-univ.fr/importation-lagaf/seance (exploitera l'export Seance.csv et Plage.csv et remplira la table `formation_seance`)
+5. https://mon-instance-emc2.mon-univ.fr/importation-lagaf/stagiaire (exploitera l'export Stagiaire.csv et remplira la table `lagaf_stagiaire` qui fera linker entre les données lagafs et les agent·es connu·es)
+6. https://mon-instance-emc2.mon-univ.fr/importation-lagaf/inscription (exploitera l'export Inscription.csv et remplira la table `formation_instance_inscrit`)
+7. https://mon-instance-emc2.mon-univ.fr/importation-lagaf/presence (exploitera l'export Presence.csv et remplira la table `formation_presence`)
 
 ## Troubleshooting
 
