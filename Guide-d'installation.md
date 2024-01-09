@@ -11,6 +11,8 @@ EMC2 n'a pas été testée sous ces autres systèmes d'exploitations.
 
 **Nous supposerons que EMC2 sera installée dans le répertoire `/var/www/html` du serveur**. Ceci est facilement contournable en modifiant les configuration du serveur web.
 
+**La base de données de EMC2 est une base de données `pgsql` avec l'extension `unaccent` (qu'il faut penser à installer et s'assurer que l'application/usager pourra utiliser.
+
 # Installation de PHP8, des modules/extensions utiles et autres choses utiles
 
 L'installation de PHP8 et des modules/extensions se fait directement avec le gestionnaire de paquet de la distribution utilisée ; dans le cas de `debian` il s'agit de `apt`.
