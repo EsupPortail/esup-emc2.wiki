@@ -32,7 +32,9 @@ L'installation de EMC2 se chargera d'installer Laminas.
 
 ***
 
-* **Quelle version de PostGreSQL utilisée ?**
+* **Quelle version de PostGreSQL utilisée ? Quelles extensions sont nécessaires ?**
 
 EMC2 n'utilise pas de chose particulière et devrait pouvoir fonctionner sur les instances récentes de PostGreSQL. 
 Pour repère à UCN la version utilisée est la version 13.
+
+L'extension `unaccent` est nécessaire pour permettre les recherches parmi les agents de l'établissement.
