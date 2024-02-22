@@ -9,10 +9,38 @@ Page recensant de indicateurs utilisés par des établissements pouvant être re
 L'idée est de pouvoir repérer les actions de formation pour lesquels ils seraient utile de proposer une nouvelle session de formation.
 
 ```sql
-select max(f.id) as id, max(f.libelle) as libelle, count(*) as nb
+select 
+    max(f.id) as id, 
+    max(f.libelle) as libelle, 
+    count(*) as nb
 from formation_formation_abonnement a
 join formation f on a.formation_id = f.id
 group by formation_id
 ```
 
 Il est possible de compléter cela en indiquant un seuil minimal d'abonnement (à UCN on envisage un minimum de six abonnements).
+
+### Absences non justifiées
+
+Le but est d'identifier des agents "souvent" absents à des formations sans raison. 
+
+```sql
+select
+    concat (coalesce(max(a.nom_usage), max(s.nom)), ' ', coalesce(max(a.prenom), max(s.prenom))) as Denimination,
+    max(f.libelle) as Formation,
+    array_agg(seance.jour) as seance
+from formation_presence fp
+join formation_inscription fi on fp.inscription_id = fi.id
+join formation_instance session on fi.session_id = session.id
+join formation f on session.formation_id = f.id
+left join agent a on fi.agent_id = a.c_individu
+left join formation_stagiaire_externe s on fi.stagiaire_id = s.id
+left join formation_seance seance on session.id = seance.instance_id
+where 
+    statut = 'ABSENCE_NON_JUSTIFIEE'
+and seance.jour > CURRENT_DATE - INTERVAL '1 year'
+group by inscription_id
+```
+
+Ici la fenêtre glissante est de 1 an, libre aux établissements de modifier cette fenêtre glissante.
+
