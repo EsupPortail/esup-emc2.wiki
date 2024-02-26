@@ -65,3 +65,18 @@ group by inscription_id
 
 Ici la fenêtre glissante est de 1 an, libre aux établissements de modifier cette fenêtre glissante.
 
+## Bilbiothèque UniCaen
+
+### Macros et usages de celles-ci
+
+```sql
+SELECT
+    count(urt.code) as nb_usage,
+    urm.code as macro_code,
+    array_agg(urt.code) as templates
+FROM  unicaen_renderer_macro urm
+left JOIN unicaen_renderer_template urt
+                 ON (urt.document_corps LIKE concat('%',urm.code,'%') OR urt.document_sujet LIKE concat('%',urm.code,'%'))
+group by urm.code
+```
+
