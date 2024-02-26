@@ -2,6 +2,27 @@
 
 Page recensant de indicateurs utilisés par des établissements pouvant être repris.
 
+## Agent·es
+
+### Agent·es sans affectation principale
+
+Pour pouvoir calculer les chaînes hiérarchiques depuis les structures il est "nécessaire" que les agent·es aient une affectation principale.
+
+```sql
+select 
+    max(a.c_individu) as c_individu, 
+    max(a.prenom) as prenom, 
+    max(a.nom_usage) as nom, 
+    count(aca.id) as nb
+from agent a
+left join agent_carriere_affectation aca on a.c_individu = aca.agent_id and aca.t_principale = 'O'
+where a.deleted_on IS NULL AND aca.deleted_on IS NULL
+and   (aca.date_debut IS NULL OR aca.date_debut < now())
+and   (aca.date_fin IS NULL OR aca.date_fin > now())
+group by a.c_individu
+having count(aca) = 0
+```
+
 ## Formations
 
 ### Action de formations ayant des abonnements
