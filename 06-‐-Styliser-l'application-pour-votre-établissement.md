@@ -81,7 +81,16 @@ Exemple de déclaration :
 
 **Note:** Tous les formats de police ne sont pas nécessaires ; vous pouvez vous limiter aux formats à votre disposition.
 
-En suite, vous pouvez référencer celles-ci dans le fichier `local.css` dans les balises `font-family`.
+Ensuite, vous pouvez référencer celles-ci dans le fichier `local.css` dans les balises `font-family`.
+
+```css
+h1.page-header {
+    font-family: "Ubuntu", Arial;
+    color: rgb(40,40,40);
+}
+```
+
+Pour changer globalement la police sur le site vous pouvez aussi vos référer la propriété `bs-body-font-family`, comme c'est le cas dans les déclarations des thèmes `unistrap-th-emc2` et `unistrap-th-formations`
 
 # Changements au fil des versions
 
