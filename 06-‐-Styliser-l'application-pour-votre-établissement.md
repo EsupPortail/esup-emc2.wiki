@@ -90,7 +90,7 @@ h1.page-header {
 }
 ```
 
-Pour changer globalement la police sur le site vous pouvez aussi vos référer la propriété `bs-body-font-family`, comme c'est le cas dans les déclarations des thèmes `unistrap-th-emc2` et `unistrap-th-formations`
+Pour changer globalement la police sur le site vous pouvez aussi vos référer la propriété `bs-body-font-family`, comme c'est le cas dans les déclarations des thèmes `unistrap-th-emc2` et `unistrap-th-formations`.
 
 # Changements au fil des versions
 
