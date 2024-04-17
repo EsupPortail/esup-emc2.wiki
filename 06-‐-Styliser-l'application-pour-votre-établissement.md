@@ -1,7 +1,7 @@
 Il est possible via l'utilisation de variables CSS de modifier l'apparence de votre instance.
-Ces modifications de CSS sont à réaliser dans le fichier `local.css` qui n'est pas versionné et ne sera par conséquent pas écrasé lors des montées en version.
+Ces modifications de CSS sont à réaliser dans le fichier `public/css/local.css` qui n'est pas versionné et ne sera par conséquent pas écrasé lors des montées en version.
 
-Les propriétés par défaut sont défini dans `default.css` et peuvent servir d'exemple pour les modification que vous désirez appliquer.
+Les propriétés par défaut sont défini dans `public/css/default.css` et peuvent servir d'exemple pour les modification que vous désirez appliquer.
 Ce fichier `default.css` est chargé avant `local.css` ainsi toute propriété déclarée dans `local.css` remplacera celle par défaut.
 
 # Le logo
@@ -60,7 +60,27 @@ Dans ces blocs vous pouvez redéfinir les couleurs de bases habillant le site.
 
 # Les polices de caractères
 
-Il est possible de déclarer des polices spécifiques en CSS afin de pouvoir les référencer dans vos CSS par la suite.
+Il est possible de déclarer des polices spécifiques en CSS afin de pouvoir les référencer dans vos CSS par la suite. 
+Vous pouvez déclarer celle-ci dans le fichier `public/css/local-font.css` qui est chargé par l'application.
+
+Exemple de déclaration
+```css
+@font-face {
+    font-family: 'Ubuntu';
+    font-style: normal;
+    font-weight: 300;
+    src: url('../fonts/ubuntu-v15-latin-300.eot'); /* IE9 Compat Modes */
+    src: local(''),
+    url('../fonts/ubuntu-v15-latin-300.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/ubuntu-v15-latin-300.woff2') format('woff2'), /* Super Modern Browsers */
+    url('../fonts/ubuntu-v15-latin-300.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/ubuntu-v15-latin-300.ttf') format('truetype'), /* Safari, Android, iOS */
+    url('../fonts/ubuntu-v15-latin-300.svg#Ubuntu') format('svg'); /* Legacy iOS */
+}
+```
+
+**Note:** Tous les formats de police ne sont pas nécessaire ; vous pouvez vous limiter aux formats à votre disposition.
+
 
 
 # Changements au fil des versions
