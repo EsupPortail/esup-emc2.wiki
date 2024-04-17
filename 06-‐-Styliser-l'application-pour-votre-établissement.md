@@ -4,6 +4,22 @@ Il est possible via l'utilisation de variable CSS de modifier l'apparence de vot
 
 Le logo de l'établissement en pied de page est encapsuler dans un div dont il est possible de jouer sur la propriété `backgound-image` pour indiquer celui que l'on désire.
 
+```css
+footer div#etablissement {
+    /** positionnement du logo **/
+    position: relative;
+    top: 50px;
+    display: inline-block;
+    height:85px;
+    width:160px;
+    /** lien et propriétés basiques **/
+    background-repeat: no-repeat;
+    background-image: url('../img/logo-universite.png');
+    /** redimensionnement **/
+    background-size: 160px 61px;
+}
+```
+
 # La couleur
 
 # Les polices de caractères
