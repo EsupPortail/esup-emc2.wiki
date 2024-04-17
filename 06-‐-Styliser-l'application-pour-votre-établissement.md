@@ -27,6 +27,8 @@ footer div#etablissement {
 }
 ```
 
+**Note:** Ici le chemin `../img/logo-universite.png` fait référence au répertoire `public/img` une bonne pratique est de déposer votre logo dans ce même répertoire.
+
 # Les couleurs
 
 Les couleurs des portails EMC2 et Mes Formations sont adaptables à vos chartes graphiques via la manipulation de variables CSS.
@@ -57,6 +59,9 @@ Dans ces blocs vous pouvez redéfinir les couleurs de bases habillant le site.
 
 
 # Les polices de caractères
+
+Il est possible de déclarer des polices spécifiques en CSS afin de pouvoir les référencer dans vos CSS par la suite.
+
 
 # Changements au fil des versions
 
