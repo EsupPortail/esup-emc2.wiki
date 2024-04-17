@@ -1,4 +1,5 @@
-Il est possible via l'utilisation de variable CSS de modifier l'apparence de votre instance.
+Il est possible via l'utilisation de variables CSS de modifier l'apparence de votre instance.
+Ces modifications de CSS sont à réaliser dans le fichier `local.css` qui n'est pas versionné et ne sera par conséquent pas écrasé lors des montées en version.
 
 # Le logo
 
@@ -58,3 +59,4 @@ Dans ces blocs vous pouvez redéfinir les couleurs de bases habillant le site.
 
 4.4.8 
 - Le fichier `logo.css` semblait redondant avec le fichier `local.css`, les deux ont été fusionnés dans `local.css`
+- Retrait de `local.css` du _versionning_.
