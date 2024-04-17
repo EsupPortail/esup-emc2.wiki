@@ -97,3 +97,87 @@ Pour changer globalement la police sur le site vous pouvez aussi vos référer l
 4.4.8 
 - Le fichier `logo.css` semblait redondant avec le fichier `local.css`, les deux ont été fusionnés dans `local.css`
 - Retrait de `local.css` du _versionning_.
+
+# Quelques exemples de stylisation 
+
+## À la UNISTRA (17/04/2024)
+
+Fichier `font-local.css`
+```css
+/* ubuntu-300 - latin */
+@font-face {
+    font-family: 'UnistraA';
+    font-style: normal;
+    font-weight: 300;
+    src: local(''),
+    url('../fonts/UnistraA-Regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'UnistraA';
+    font-style: italic;
+    font-weight: 300;
+    src: local(''),
+    url('../fonts/UnistraA-Italic.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'UnistraA';
+    font-style: normal;
+    font-weight: bold;
+    src: local(''),
+    url('../fonts/UnistraA-Bold.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'UnistraC';
+    font-style: normal;
+    font-weight: 300;
+    src: local(''),
+    url('../fonts/UnistraC-Regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'UnistraC';
+    font-style: normal;
+    font-weight: bold;
+    src: local(''),
+    url('../fonts/UnistraC-Bold.woff2') format('woff2');
+}
+```
+
+Fichier `local.css`
+```css
+footer div#etablissement {
+    position: relative;
+    top: 50px;
+    height:85px;
+    width:160px;
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-image: url('../img/logo_unistra.png');
+    background-size: 160px 61px;
+}
+
+.unistrap {
+    --bs-body-font-family: "UnistraA", cursive;
+}
+
+.unistrap.unistrap-th-formations {
+    --unistrap-color-main: rgb(205, 169, 114);
+    --unistrap-color-dark: rgb(155, 119, 64);
+    --unistrap-color-light: rgb(255, 220, 220);
+}
+
+.unistrap-th-formations h1.title,
+.unistrap-th-formations .navbar.navbar-main .nav-link{
+    font-family: "UnistraC", Arial;
+    color: rgb(40,40,40);
+    font-weight: bold;
+}
+
+
+.unistrap-th-formations h1.page-header {
+    font-family: "UnistraC", Arial;
+    color: rgb(40,40,40);
+}
+```
+
+Rendu 
+![Capture d’écran de 2024-04-17 10-48-37](https://github.com/EsupPortail/esup-emc2/assets/145752801/97516b2a-54dc-4c26-bb26-903e2b4cfc83)
