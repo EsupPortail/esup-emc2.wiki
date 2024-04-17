@@ -23,7 +23,34 @@ footer div#etablissement {
 }
 ```
 
-# La couleur
+# Les couleurs
+
+Les couleurs des portails EMC2 et Mes Formations sont adaptables à vos chartes graphiques via la manipulation de variables CSS.
+
+La stylisation de EMC2 est encapsulé dans un bloc `unistrap-th-emc2` et pour mes formations `unistrap-th-formations`.
+Dans ces blocs vous pouvez redéfinir les couleurs de bases habillant le site.
+
+```css
+.unistrap.unistrap-th-emc2 {
+    --unistrap-color-main: rgb(55, 104, 155);
+    --unistrap-color-dark: rgb(15,64,95);
+    --unistrap-color-light: rgb(155, 204, 255);
+
+    --bs-success: rgb(0, 100, 0);
+    --bs-success-rgb: 0, 100, 0;
+    --bs-danger: rgb(200, 0, 0);
+    --bs-danger-rgb: 200,0,0;
+    --bs-info: rgb(0, 0, 100);
+    --bs-info-rgb: 0,0,255;
+    --bs-warning: Sienna;
+    --bs-warning-rgb: 160, 82, 45;
+    --bs-primary: #0d6efd;
+    --bs-primary-rgb: 13, 110, 253;
+    --bs-secondary: #6c757d;
+    --bs-secondary-rgb: 108, 117, 125;
+}
+```
+
 
 # Les polices de caractères
 
