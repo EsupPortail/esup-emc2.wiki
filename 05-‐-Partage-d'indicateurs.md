@@ -106,6 +106,72 @@ and aca.deleted_on IS NULL
 and uei.histo_destruction IS NULL
 ```
 
+### Lister le personnel BIATSS à une date donnée (pendant la campagne)
+
+Comme précédemment on va utiliser la table `agent` et les tables `agent_carriere_affectation` et `agent_carriere_statut`.
+
+```sql
+select
+    a.c_individu as AGENT_ID, concat(a.prenom, ' ', coalesce(a.nom_usage, a.nom_famille)) as AGENT_DENOMINATION,
+    s.id as STRUCTURE_ID, s.libelle_court as STRUCTURE_LIBELLE
+from agent a
+join agent_carriere_affectation aca on a.c_individu = aca.agent_id
+join agent_carriere_statut acs on a.c_individu = acs.agent_id
+join structure s on aca.structure_id = s.id
+where
+    a.deleted_on IS NULL
+and aca.deleted_on IS NULL
+and aca.date_debut < TO_DATE('20240501','YYYYMMDD') AND (aca.date_fin IS NULL OR aca.date_fin > TO_DATE('20240501','YYYYMMDD'))
+and aca.t_principale = 'O'
+and acs.deleted_on IS NULL
+and acs.d_debut < TO_DATE('20240501','YYYYMMDD') AND (acs.d_fin IS NULL OR acs.d_fin > TO_DATE('20240501','YYYYMMDD'))
+and acs.t_administratif = 'O'
+```
+
+### Lister les agents n'ayant pas d'entretien professionnel
+
+On peut maintenant utiliser les deux requêtes précédentes 
+
+```
+
+select
+    a.c_individu as AGENT_ID, concat(a.prenom, ' ', coalesce(a.nom_usage, a.nom_famille)) as AGENT_DENOMINATION,
+    s.id as STRUCTURE_ID, s.libelle_court as STRUCTURE_LIBELLE
+from agent a
+join agent_carriere_affectation aca on a.c_individu = aca.agent_id
+join agent_carriere_statut acs on a.c_individu = acs.agent_id
+join structure s on aca.structure_id = s.id
+where
+    a.deleted_on IS NULL
+and aca.deleted_on IS NULL
+and aca.date_debut < TO_DATE('20240501','YYYYMMDD') AND (aca.date_fin IS NULL OR aca.date_fin > TO_DATE('20240501','YYYYMMDD'))
+and aca.t_principale = 'O'
+and acs.deleted_on IS NULL
+and acs.d_debut < TO_DATE('20240501','YYYYMMDD') AND (acs.d_fin IS NULL OR acs.d_fin > TO_DATE('20240501','YYYYMMDD'))
+and acs.t_administratif = 'O'
+and a.c_individu not in (
+    select
+        a.c_individu
+    from entretienprofessionnel e
+             join entretienprofessionnel_campagne c on e.campagne_id = c.id
+             left join entretienprofessionnel_etat ee on e.id = ee.entretien_id
+             left join unicaen_etat_instance uei on ee.etat_id = uei.id
+             left join unicaen_etat_type uet on uei.type_id = uet.id
+             join agent a on e.agent = a.c_individu
+             join agent_carriere_affectation aca on a.c_individu = aca.agent_id
+             join structure s on aca.structure_id = s.id
+
+    where
+        c.annee='2023/2024'
+      and e.histo_destruction IS NULL
+      and aca.date_debut < e.date_entretien AND (aca.date_fin IS NULL OR aca.date_fin > e.date_entretien)
+      and aca.t_principale = 'O'
+      and aca.deleted_on IS NULL
+      and a.deleted_on IS NULL
+      and uei.histo_destruction IS NULL
+)
+```
+
 
 ## Bilbiothèque UniCaen
 
