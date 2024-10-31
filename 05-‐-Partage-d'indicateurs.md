@@ -185,6 +185,13 @@ WHERE
 )
 ```
 
+Pour aller plus loin, la sélection des agents ci-dessus est très/trop rapide. 
+Il faudrait considérer les critères d' "exclusion" de la campagne de votre établissement :
+* le témoin contrat long (indiquant qu'un agent est en contrat pour au moins 12 moins) : porté par la colonne `t_contrat_long` de la table `agent`.
+* des statuts particuliers qui pourrait être exclus (par exemple détachement sortant ou entrant) : voir la liste des témoins disponible dans la table `agent_carriere_statut`.
+* un critère d' "ancienneté" sur le poste (par exemple au moins 3 mois en poste pour que l'entretien soit pertinent) : soit via l'affectation  `agent_carriere_affectation` ou le grade `agent_carriere_grade`.
+* considérer les situations de blocage ou de forçage : situation noté dans la table `entretienprofessionnel_agent_force`
+
 
 ## Bilbiothèque UniCaen
 
