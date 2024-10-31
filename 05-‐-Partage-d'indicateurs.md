@@ -96,10 +96,10 @@ left join unicaen_etat_type uet on uei.type_id = uet.id
 join agent a on e.agent = a.c_individu
 join agent_carriere_affectation aca on a.c_individu = aca.agent_id
 join structure s on aca.structure_id = s.id
-
 where
     c.annee='2023/2024'
 and e.histo_destruction IS NULL
+and a.deleted_on IS NULL
 and aca.date_debut < e.date_entretien AND (aca.date_fin IS NULL OR aca.date_fin > e.date_entretien)
 and aca.t_principale = 'O'
 and aca.deleted_on IS NULL
