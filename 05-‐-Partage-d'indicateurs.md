@@ -78,7 +78,10 @@ Attention, les états précédents sont historisés et seul l'état en cours est
 Enfin pour récupérer les informations liés à l'agent·e on peut exploiter la jointure avec la table `agent` via la colonne _agent_id_ de la table `entretienprofessionnel`.
 À partir de cette table on peut alors piocher les informations nécessaire comme par exemple la structure principale d'affectation.
 
-N.B. : pour les informations sur le responsable de l'entretien on peut exploiter la colonne `responsable_id` dans la table `entretienprofessionnel`
+N.B. : 
+* pour les informations sur le responsable de l'entretien on peut exploiter la colonne `responsable_id` dans la table `entretienprofessionnel`
+* attention les données synchronisées et retirées auront une valeur dans la colonne deleted_on (à savoir la date de retrait)
+* attention les données maîtrisées par EMC2 et supprimées auront un valeur dans la colonne histo_destruction (à savoir la date de suppression)
 
 ```sql
 select
