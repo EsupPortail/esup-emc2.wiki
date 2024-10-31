@@ -65,6 +65,32 @@ group by inscription_id
 
 Ici la fenêtre glissante est de 1 an, libre aux établissements de modifier cette fenêtre glissante.
 
+## Entretien professionnel
+
+```sql
+select
+    a.c_individu as AGENT_ID, concat(a.prenom, ' ', coalesce(a.nom_usage, a.nom_famille)) as AGENT_DENOMINATION,
+    s.id as STRUCTURE_ID, s.libelle_court as STRUCTURE_LIBELLE,
+    uet.libelle as etat
+from entretienprofessionnel e
+join entretienprofessionnel_campagne c on e.campagne_id = c.id
+left join entretienprofessionnel_etat ee on e.id = ee.entretien_id
+left join unicaen_etat_instance uei on ee.etat_id = uei.id
+left join unicaen_etat_type uet on uei.type_id = uet.id
+join agent a on e.agent = a.c_individu
+join agent_carriere_affectation aca on a.c_individu = aca.agent_id
+join structure s on aca.structure_id = s.id
+
+where
+    c.annee='2023/2024'
+and e.histo_destruction IS NULL
+and aca.date_debut < e.date_entretien AND (aca.date_fin IS NULL OR aca.date_fin > e.date_entretien)
+and aca.t_principale = 'O'
+and aca.deleted_on IS NULL
+and uei.histo_destruction IS NULL
+```
+
+
 ## Bilbiothèque UniCaen
 
 ### Macros et usages de celles-ci
