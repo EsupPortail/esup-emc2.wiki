@@ -67,6 +67,15 @@ Ici la fenêtre glissante est de 1 an, libre aux établissements de modifier cet
 
 ## Entretien professionnel
 
+### Lister les entretiens professionnels d'une campagne et leur état d'avancement
+
+La table `entretienprofessionnel` contient la liste de tous les entretiens professionnels enregistrés dans l'application.
+Il est possible d'isoler les entretiens d'une campagne spécifique grâce à la jointure sur la table `entretienprofessionnel_campagne`.
+
+L'état d'avancement de l'entretien est représenté par une instance d'état qui est listé dans la table de _linkage_ `entretienprofessionnel_etat`. Cette table pointe vers une instance qui possède un type d'état (En attente de validation de l'agent·e, Convocation ...).
+Attention, les états précédents sont historisés et seul l'état en cours est non historisé ; ainsi pour connaitre l'état courant il faut considérer celui dans la colonne `histo_destruction` est vide. 
+
+
 ```sql
 select
     a.c_individu as AGENT_ID, concat(a.prenom, ' ', coalesce(a.nom_usage, a.nom_famille)) as AGENT_DENOMINATION,
