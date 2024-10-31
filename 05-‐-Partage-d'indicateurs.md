@@ -75,6 +75,10 @@ Il est possible d'isoler les entretiens d'une campagne spécifique grâce à la 
 L'état d'avancement de l'entretien est représenté par une instance d'état qui est listé dans la table de _linkage_ `entretienprofessionnel_etat`. Cette table pointe vers une instance qui possède un type d'état (En attente de validation de l'agent·e, Convocation ...).
 Attention, les états précédents sont historisés et seul l'état en cours est non historisé ; ainsi pour connaitre l'état courant il faut considérer celui dans la colonne `histo_destruction` est vide. 
 
+Enfin pour récupérer les informations liés à l'agent·e on peut exploiter la jointure avec la table `agent` via la colonne _agent_id_ de la table `entretienprofessionnel`.
+À partir de cette table on peut alors piocher les informations nécessaire comme par exemple la structure principale d'affectation.
+
+N.B. : pour les informations sur le responsable de l'entretien on peut exploiter la colonne `responsable_id` dans la table `entretienprofessionnel`
 
 ```sql
 select
