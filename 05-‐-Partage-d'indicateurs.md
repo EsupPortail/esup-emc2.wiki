@@ -130,10 +130,11 @@ and acs.t_administratif = 'O'
 
 ### Lister les agents n'ayant pas d'entretien professionnel
 
-On peut maintenant utiliser les deux requêtes précédentes 
+On peut maintenant utiliser les deux requêtes précédentes.
 
-```
+N.B.: La page de l'indicateur permet ensuite de faire les filtrages nécessaires par structure ou par agent.
 
+```sql
 select
     a.c_individu as AGENT_ID, concat(a.prenom, ' ', coalesce(a.nom_usage, a.nom_famille)) as AGENT_DENOMINATION,
     s.id as STRUCTURE_ID, s.libelle_court as STRUCTURE_LIBELLE
