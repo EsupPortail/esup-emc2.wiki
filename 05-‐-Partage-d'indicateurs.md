@@ -111,21 +111,27 @@ and uei.histo_destruction IS NULL
 Comme précédemment on va utiliser la table `agent` et les tables `agent_carriere_affectation` et `agent_carriere_statut`.
 
 ```sql
-select
-    a.c_individu as AGENT_ID, concat(a.prenom, ' ', coalesce(a.nom_usage, a.nom_famille)) as AGENT_DENOMINATION,
-    s.id as STRUCTURE_ID, s.libelle_court as STRUCTURE_LIBELLE
-from agent a
-join agent_carriere_affectation aca on a.c_individu = aca.agent_id
-join agent_carriere_statut acs on a.c_individu = acs.agent_id
-join structure s on aca.structure_id = s.id
-where
+WITH date_reference AS (
+    SELECT c.date_debut AS date_ref from entretienprofessionnel_campagne c where c.annee='2023/2024'
+)
+SELECT
+    a.c_individu AS AGENT_ID,
+    CONCAT(a.prenom, ' ', COALESCE(a.nom_usage, a.nom_famille)) AS AGENT_DENOMINATION,
+    s.id AS STRUCTURE_ID,
+    s.libelle_court AS STRUCTURE_LIBELLE
+FROM agent a
+         JOIN agent_carriere_affectation aca ON a.c_individu = aca.agent_id
+         JOIN agent_carriere_statut acs ON a.c_individu = acs.agent_id
+         JOIN structure s ON aca.structure_id = s.id
+         JOIN date_reference dr ON 1 = 1
+WHERE
     a.deleted_on IS NULL
-and aca.deleted_on IS NULL
-and aca.date_debut < TO_DATE('20240501','YYYYMMDD') AND (aca.date_fin IS NULL OR aca.date_fin > TO_DATE('20240501','YYYYMMDD'))
-and aca.t_principale = 'O'
-and acs.deleted_on IS NULL
-and acs.d_debut < TO_DATE('20240501','YYYYMMDD') AND (acs.d_fin IS NULL OR acs.d_fin > TO_DATE('20240501','YYYYMMDD'))
-and acs.t_administratif = 'O'
+  AND aca.deleted_on IS NULL
+  AND aca.date_debut < dr.date_ref AND (aca.date_fin IS NULL OR aca.date_fin > dr.date_ref)
+  AND aca.t_principale = 'O'
+  AND acs.deleted_on IS NULL
+  AND acs.d_debut < dr.date_ref AND (acs.d_fin IS NULL OR acs.d_fin > dr.date_ref)
+  AND acs.t_administratif = 'O';
 ```
 
 ### Lister les agents n'ayant pas d'entretien professionnel
@@ -135,22 +141,28 @@ On peut maintenant utiliser les deux requêtes précédentes.
 N.B.: La page de l'indicateur permet ensuite de faire les filtrages nécessaires par structure ou par agent.
 
 ```sql
-select
-    a.c_individu as AGENT_ID, concat(a.prenom, ' ', coalesce(a.nom_usage, a.nom_famille)) as AGENT_DENOMINATION,
-    s.id as STRUCTURE_ID, s.libelle_court as STRUCTURE_LIBELLE
-from agent a
-join agent_carriere_affectation aca on a.c_individu = aca.agent_id
-join agent_carriere_statut acs on a.c_individu = acs.agent_id
-join structure s on aca.structure_id = s.id
-where
+WITH date_reference AS (
+    SELECT c.date_debut AS date_ref from entretienprofessionnel_campagne c where c.annee='2023/2024'
+)
+SELECT
+    a.c_individu AS AGENT_ID,
+    CONCAT(a.prenom, ' ', COALESCE(a.nom_usage, a.nom_famille)) AS AGENT_DENOMINATION,
+    s.id AS STRUCTURE_ID,
+    s.libelle_court AS STRUCTURE_LIBELLE
+FROM agent a
+         JOIN agent_carriere_affectation aca ON a.c_individu = aca.agent_id
+         JOIN agent_carriere_statut acs ON a.c_individu = acs.agent_id
+         JOIN structure s ON aca.structure_id = s.id
+         JOIN date_reference dr ON 1 = 1
+WHERE
     a.deleted_on IS NULL
-and aca.deleted_on IS NULL
-and aca.date_debut < TO_DATE('20240501','YYYYMMDD') AND (aca.date_fin IS NULL OR aca.date_fin > TO_DATE('20240501','YYYYMMDD'))
-and aca.t_principale = 'O'
-and acs.deleted_on IS NULL
-and acs.d_debut < TO_DATE('20240501','YYYYMMDD') AND (acs.d_fin IS NULL OR acs.d_fin > TO_DATE('20240501','YYYYMMDD'))
-and acs.t_administratif = 'O'
-and a.c_individu not in (
+  AND aca.deleted_on IS NULL
+  AND aca.date_debut < dr.date_ref AND (aca.date_fin IS NULL OR aca.date_fin > dr.date_ref)
+  AND aca.t_principale = 'O'
+  AND acs.deleted_on IS NULL
+  AND acs.d_debut < dr.date_ref AND (acs.d_fin IS NULL OR acs.d_fin > dr.date_ref)
+  AND acs.t_administratif = 'O'
+  AND a.c_individu not in (
     select
         a.c_individu
     from entretienprofessionnel e
