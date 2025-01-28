@@ -214,7 +214,17 @@ Après cette opération les tables de la base de données seront créées et vou
 
 # Inserer les données minimales
 
+## Les données 
 
+Dans le répertoire (documentation/SQL/donnees) vous retrouverez un ensemble de script à lancer dans l'ordre lexicographique.
+Ces données ajouterons les données associés aux différentes blibliothèques (formulaires, templates, états, ...) déclareront les différents paramètres et privilèges.
+
+## Les privilèges
+
+Pour simplifier le paramètrage de votre instance, il est aussi possible de reprendre les affectations des privilèges pour correspondre à une "instance type". Pour cela dans le répertoire (documentation/SQL/privilieges) vous retrouverez une liste de scripts réalisant les affectations.
+
+Remarque : 
+Ces fichiers peuvent être utilisés pour réinitialiser les privilèges, il faut cependant penser à vider vos précédentes affectations `truncate table unicaen_privilege_privilege_role_linker`.
 
 ## Ajouter hors de l'interface un utilisateur, le nommer administrateur technique
 
