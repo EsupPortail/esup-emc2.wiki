@@ -192,125 +192,31 @@ user@serveur:/var/www/html$ mv config/autoload/local.php.dist config/autoload/lo
 Pour le moment ce fichier ne contient que les paramètrages liés aux exceptions et aux "not found"
 
 
-# Construire et pré-remplir le schéma de la base de données
+# Construire le schéma de la base de données
 
-Le répertoire `documentation/SQL` stocke les scripts de créations de la base de données de EMC2/MesFormations.
-Il est important de les exécuter dans l'ordre alphabétique.
+La gestion de la structure de la base de données est maintenant délégué à `unicaen/bdd-admin`. 
+Cette permet de créer et mettre à jour les tables en gérant le nom, le type et les contraintes des différentes colonnes des tables.
 
-Ces scripts créent les tables et réalisent des insertions à minima dans les tables.
-
-Il est à noter que dans la mesure du possible un export `dot` et `png` seront réalisés afin de pouvoir visualiser le modèle de données.
-
-## 001 - Les bibliothèques UniCaen [documentation/SQL/001_BIBLIOTHEQUE_UNICAEN.sql]
-
-Contient toutes les tables associées aux bibliothèques utilisées par EMC2/MesFormations.
-![001_BIBLIOTHEQUE_UNICAEN](https://github.com/EsupPortail/esup-emc2/assets/145752801/dc36e8e4-e156-477e-8032-7247bcc9a731)
-
-
-## 002 - Les éléments décrivant les carrières [documentation/SQL/002_CARRIERE.sql]
-
-Contient toutes les tables associées aux carrières
-![002_CARRIERE](https://github.com/EsupPortail/esup-emc2/assets/145752801/5d79fb2f-2041-4f36-ba11-9d9a00de1260)
-
-## 003 - Les éléments décrivant les métiers [documentation/SQL/003_METIER.sql]
-
-Contient toutes les tables associées aux métiers
-![003_METIER](https://github.com/EsupPortail/esup-emc2/assets/145752801/516dcaec-52fd-48be-b30e-e9a76a29be73)
-
-## 004 - Les éléments décrivant les métiers [documentation/SQL/004_ELEMENT.sql]
-
-Contient toutes les tables associées aux applications et compétences 
-![004_ELEMENT](https://github.com/EsupPortail/esup-emc2/assets/145752801/4a9b93fa-ebdc-49d1-aa1e-2fe62c24f907)
-
-## 005 - Les éléments décrivant les missions [documentation/SQL/005_MISSION.sql]
-
-Contient toutes les tables associées aux missions principales ou spécifiques 
-![005_MISSION](https://github.com/EsupPortail/esup-emc2/assets/145752801/effef4a6-01f9-4492-9b0a-8c88d5469d0f)
-
-## 006 - Les éléments décrivant les fiches métiers [documentation/SQL/006_FICHE_METIER.sql]
-
-Contient toutes les tables associées aux fiches métiers
-![006_FICHEMETIER](https://github.com/EsupPortail/esup-emc2/assets/145752801/2488cecc-fdc7-4b8d-af1e-a722672db859)
-
-## 007 - Les éléments décrivant les agents -- PARTIE 1 --  [documentation/SQL/007_AGENT_PART1.sql]
-
-Pas encore stabilisé
-
-## 008 - Les éléments décrivant les structures [documentation/SQL/008_STRUCTURE.sql]
-
-Contient toutes les tables associées aux structures
-![008_STRUCTURE](https://github.com/EsupPortail/esup-emc2/assets/145752801/6417ecd9-aa83-4665-a6fc-3fb5abdee118)
-
-009 - Les éléments décrivant les agents -- PARTIE 2 -- [documentation/SQL/009_AGENT_PART2.sql]
-
-Pas encore stabilisé
-![009_AGENT_PART2](https://github.com/EsupPortail/esup-emc2/assets/145752801/bfe3c500-11ac-4a50-a5de-a934d78fe509)
-
-## 010 - Les éléments décrivant les fiches de postes [documentation/SQL/010_FICHEPOSTE.sql]
-
-Contient toutes les tables associées aux fiches de poste et les éléments liés.
-À savoir : 
-- États ;
-- Validations ;
-- Macros et templates ;
-- Privilèges.
-
-![010_FICHEPOSTE](https://github.com/EsupPortail/esup-emc2/assets/145752801/bc6b3680-9ee4-416e-838d-5e70d7c7b6f8)
-
-
-## 011 - Les éléments décrivant les entretiens professionnels [documentation/SQL/011_ENTRETIENPROFESSIONNEL.sql]
-
-Dans le script l'on retrouve les tables mais également les éléments liés aux entretien professionnel et campagne.
-À savoir : 
-- États ;
-- Validations ;
-- Paramètres ;
-- Formulaires ;
-- Macros et templates ;
-- Privilèges ;
-- Événements.
-
-Ici un modèle des tables associées à cette partie de l'application.
-![011_ENTRETIENPROFESSIONNEL](https://github.com/EsupPortail/esup-emc2/assets/145752801/1529fe98-ffab-498c-892b-0dc70e6fd443)
-
-
-## 012 - Les éléments liés aux formations [documentation/SQL/012_FORMATION.sql]
-
-Dans le script l'on retrouve les tables mais également les éléments liés aux formations.
-À savoir : 
-- Rôles ;
-- Paramètres ;
-- Macros et templates ;
-- États ;
-- Validations ;
-- Événements ;
-- Privilèges.
-
-![012_FORMATION](https://github.com/EsupPortail/esup-emc2/assets/145752801/da8652d2-5fc2-41fa-842f-02ec21804efe)
-
-
-013 - Configuration en ligne d'élément [documentation/SQL/013_CONFIGURATION.sql]
-![013_CONFIGURATION](https://github.com/EsupPortail/esup-emc2/assets/145752801/67c63687-312a-4832-b3f4-71028844cf65)
-
-# Bootstrapping
-
-## Donner tous les privilèges à l'administrateur technique
-
-```sql
-TRUNCATE TABLE unicaen_privilege_privilege_role_linker;
-INSERT INTO unicaen_privilege_privilege_role_linker (privilege_id, role_id)
-WITH d(privilege_id) AS (
-    SELECT id FROM unicaen_privilege_privilege
-)
-SELECT d.privilege_id, cp.id
-FROM d
-JOIN unicaen_utilisateur_role cp ON cp.role_id = 'Administrateur·trice technique'
-;
+Pour mettre à jour votre schéma veut utiliser la commande suivante : 
+```bash
+mon_utilisateur@mon_serveur:/var/www/html$ ./vendor/bin/laminas update-bdd
 ```
 
-Pour les autres rôles et affiner les privilèges, il est recommander ensuite de passer par l'interface graphique "Administrion > Privilèges"
+Lors de l'exécution de cette commande, vous verez les différentes opérations que réalisera `unicaen/bdd-admin`.
+Et à la fin de la procédure le message suivant : 
+```
+Mise à jour de toutes les séquences
+                                                                                                                        
+ [OK] Bdd mise à jour                                                                                                   
 
-## Ajouter hors de l'interface un utilisateur, le nommer administrateur technio
+```
+Après cette opération les tables de la base de données seront créées et vous pourrez les consulter avec un outil de gestion de base (dbeaver, sqldevelopper, ...)
+
+# Inserer les données minimales
+
+
+
+## Ajouter hors de l'interface un utilisateur, le nommer administrateur technique
 
 ```sql
 INSERT INTO unicaen_utilisateur_user (username, display_name, email, password, state) VALUES ('login', 'Nom à afficher', 'adresse.electronique@mon-etablissement.fr', 'ldap', true);
