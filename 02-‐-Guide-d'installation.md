@@ -199,7 +199,7 @@ Cette permet de créer et mettre à jour les tables en gérant le nom, le type e
 
 Pour mettre à jour votre schéma veut utiliser la commande suivante : 
 ```bash
-mon_utilisateur@mon_serveur:/var/www/html$ ./vendor/bin/laminas update-bdd
+mon_utilisateur@mon_serveur:/var/www/html$ ./vendor/bin/laminas bddadmin:update
 ```
 
 Lors de l'exécution de cette commande, vous verez les différentes opérations que réalisera `unicaen/bdd-admin`.
