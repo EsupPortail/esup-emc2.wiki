@@ -26,6 +26,10 @@ having count(aca) = 0
 
 ### Lister les autorité·es et les agent·es associé·es en cours de validité.
 
+Les autorités sont stockées dans la table `agent_hierarchie_autorite`. 
+Il est nécessaire de s'assurer que la chaine est active (grâce aux `date_debut` et `date_fin`) et de s'assurer que la donnée n'a pas été supprimée ou historisée (via les champs `deleted_on` et `histo_destruction`).
+Il est a noter ici que les matricule SIHAM sont aussi remontés.
+
 ```sql
 select 
        ahd.agent_id AS AGENT_ID, ahd.autorite_id as AUTORITE_ID, 
@@ -47,7 +51,25 @@ where ahd.histo_destruction IS NULL and ahd.deleted_on IS NULL
 
 ### Lister les supérieur·es et les agent·es associé·es en cours de validité.
 
+De même que pour les autorités à la seule différence que les supérieur·es sont stocké·es dans la table `agent_hierarchie_superieur`.
+
 ```sql
+select 
+       shd.agent_id AS AGENT_ID, shd.superieur_id as SUPERIEUR_ID, 
+       TO_CHAR(shd.date_debut,'dd/mm/yyyy') as DEBUT, TO_CHAR(shd.date_fin,'dd/mm/yyyy') as FIN,
+       (aagent.prenom || ' ' || coalesce(aagent.nom_usage, aagent.nom_famille)) as AGENT, aaref.id_source AS AGENT_MAT,
+       (asuperieur.prenom || ' ' || coalesce(asuperieur.nom_usage, asuperieur.nom_famille)) as SUPERIEUR, asref.id_source AS SUPERIEUR_MAT
+from agent_hierarchie_superieur shd
+join agent aagent on shd.agent_id = aagent.c_individu
+left join agent_ref aaref on aaref.agent_id = aagent.c_individu
+join agent asuperieur on shd.superieur_id = asuperieur.c_individu
+left join agent_ref asref on asref.agent_id = asuperieur.c_individu
+where shd.histo_destruction IS NULL and shd.deleted_on IS NULL
+  and (shd.date_debut IS NULL OR shd.date_debut <= now())
+  and (shd.date_fin IS NULL OR shd.date_fin >= now())
+  and aagent.deleted_on IS NULL and asuperieur.deleted_on IS NULL
+  and aaref.deleted_on IS NULL and aaref.source='SIHAM'
+  and asref.deleted_on IS NULL and asref.source='SIHAM'
 ```
 
 ## Entretien professionnel
