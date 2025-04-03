@@ -11,10 +11,16 @@ Les données de l'établissement sont synchronisées depuis le système d'inform
 
 C'est qui EMC2 ?
 ===
-Aujourd'hui l'application EMC2 est développée par la direction du système d'information de l'Université de Caen Normandie et est déployée dans deux établissements : 
-- L'Université de Caen Normandie
-- Aix Marseille Université (en phase de test avancé)
-- L'Université de Rouen Normandie (en phase d'installation)
+Aujourd'hui l'application EMC2 est développée par la direction du système d'information de l'Université de Caen Normandie et est déployée dans les établissements suivants : 
+1. Aix Marseille Université (Exploitation)
+1. L'Université d'Avignon (en phase d'installation)
+1. L'Université de Caen Normandie (Exploitation)
+1. L'Université de Lyon (en phase d'installation)
+1. Université de Montpellier (Exploitation)
+1. L'Université de Picardie Jules Verne (en phase d'installation)
+1. L'Université de Rouen Normandie (en phase d'installation)
+1. L'Université de Toulon (en phase d'installation)
+
 
 L'adresse de contact pour EMC2 est : [contact-emc2@unicaen.fr](mailto:contact-emc2@unicaen.fr)
 
