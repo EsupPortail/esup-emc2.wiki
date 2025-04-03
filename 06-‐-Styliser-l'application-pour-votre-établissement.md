@@ -8,7 +8,7 @@ Ce fichier `default.css` est chargé avant `local.css` ainsi toute propriété d
 
 Le logo de l'établissement en pied de page est paramètrable directement dans les paramètres de l'application (au même titre que le favicon de votre établissement). Pour le modifier vous pouvez directement le faire dans l'interface d'administration Administration > Paramètres > Paramètres globaux.
 
-
+![Capture d’écran de 2025-04-03 08-37-12](https://github.com/user-attachments/assets/ea71010f-610d-4aef-bd35-11198d3e2ec3)
 
 
 # Les couleurs
