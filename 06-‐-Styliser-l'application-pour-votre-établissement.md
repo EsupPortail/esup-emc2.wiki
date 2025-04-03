@@ -6,28 +6,10 @@ Ce fichier `default.css` est chargé avant `local.css` ainsi toute propriété d
 
 # Le logo
 
-Le logo de l'établissement en pied de page est encapsuler dans un div dont il est possible de jouer sur la propriété `backgound-image` pour indiquer celui que l'on désire.
+Le logo de l'établissement en pied de page est paramètrable directement dans les paramètres de l'application (au même titre que le favicon de votre établissement). Pour le modifier vous pouvez directement le faire dans l'interface d'administration Administration > Paramètres > Paramètres globaux.
 
-En jouant avec les propriétés CSS vous pouvez ajuster celui-ci comme vous l'entendez.
-Voici un exemple :
 
-```css
-footer div#etablissement {
-    /** positionnement du logo **/
-    position: relative;
-    top: 50px;
-    display: inline-block;
-    height:85px;
-    width:160px;
-    /** lien et propriétés basiques **/
-    background-repeat: no-repeat;
-    background-image: url('../img/logo-universite.png');
-    /** redimensionnement **/
-    background-size: 160px 60px;
-}
-```
 
-**Note:** Ici le chemin `../img/logo-universite.png` fait référence au répertoire `public/img` une bonne pratique est de déposer votre logo dans ce même répertoire.
 
 # Les couleurs
 
