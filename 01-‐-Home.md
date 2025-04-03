@@ -15,7 +15,7 @@ Aujourd'hui l'application EMC2 est développée par la direction du système d'i
 1. Aix Marseille Université (Exploitation)
 1. L'Université d'Avignon (en phase d'installation)
 1. L'Université de Caen Normandie (Exploitation)
-1. L'Université de Lyon (en phase d'installation)
+1. L'Université de Lyon 3 (en phase d'installation)
 1. Université de Montpellier (Exploitation)
 1. L'Université de Picardie Jules Verne (en phase d'installation)
 1. L'Université de Rouen Normandie (en phase d'installation)
