@@ -24,7 +24,7 @@ having count(aca) = 0
 ```
 ## Chaînes hiérarchiques
 
-### Lister les autorité·es et les agent·es associé·es en cours de validité.
+### Lister les autorité·s et les agent·es associé·es en cours de validité.
 
 Les autorités sont stockées dans la table `agent_hierarchie_autorite`. 
 Il est nécessaire de s'assurer que la chaine est active (grâce aux `date_debut` et `date_fin`) et de s'assurer que la donnée n'a pas été supprimée ou historisée (via les champs `deleted_on` et `histo_destruction`).
