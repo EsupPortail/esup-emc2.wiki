@@ -200,18 +200,4 @@ Il faudrait considérer les critères d' "exclusion" de la campagne de votre ét
 * considérer les situations de blocage ou de forçage : situation noté dans la table `entretienprofessionnel_agent_force`
 
 
-## Bilbiothèque UniCaen
-
-### Macros et usages de celles-ci
-
-```sql
-SELECT
-    count(urt.code) as nb_usage,
-    urm.code as macro_code,
-    array_agg(urt.code) as templates
-FROM  unicaen_renderer_macro urm
-left JOIN unicaen_renderer_template urt
-                 ON (urt.document_corps LIKE concat('%',urm.code,'%') OR urt.document_sujet LIKE concat('%',urm.code,'%'))
-group by urm.code
-```
 
