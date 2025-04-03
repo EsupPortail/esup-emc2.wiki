@@ -22,48 +22,33 @@ and   (aca.date_fin IS NULL OR aca.date_fin > now())
 group by a.c_individu
 having count(aca) = 0
 ```
+## Chaînes hiérarchiques
 
-## Formations
-
-### Action de formations ayant des abonnements
-
-L'idée est de pouvoir repérer les actions de formation pour lesquels ils seraient utile de proposer une nouvelle session de formation.
+### Lister les autorité·es et les agent·es associé·es en cours de validité.
 
 ```sql
 select 
-    max(f.id) as id, 
-    max(f.libelle) as libelle, 
-    count(*) as nb
-from formation_formation_abonnement a
-join formation f on a.formation_id = f.id
-group by formation_id
+       ahd.agent_id AS AGENT_ID, ahd.autorite_id as AUTORITE_ID, 
+       TO_CHAR(ahd.date_debut,'dd/mm/yyyy') as DEBUT, TO_CHAR(ahd.date_fin,'dd/mm/yyyy') as FIN,
+       (aagent.prenom || ' ' || coalesce(aagent.nom_usage, aagent.nom_famille)) as AGENT, aaref.id_source AS AGENT_MAT,
+       (aautorite.prenom || ' ' || coalesce(aautorite.nom_usage, aautorite.nom_famille)) as AUTORITE, asref.id_source AS AUTORITE_MAT
+from agent_hierarchie_autorite ahd
+join agent aagent on ahd.agent_id = aagent.c_individu
+left join agent_ref aaref on aaref.agent_id = aagent.c_individu
+join agent aautorite on ahd.autorite_id = aautorite.c_individu
+left join agent_ref asref on asref.agent_id = aautorite.c_individu
+where ahd.histo_destruction IS NULL and ahd.deleted_on IS NULL
+  and (ahd.date_debut IS NULL OR ahd.date_debut <= now())
+  and (ahd.date_fin IS NULL OR ahd.date_fin >= now())
+  and aagent.deleted_on IS NULL and aautorite.deleted_on IS NULL
+  and aaref.deleted_on IS NULL and aaref.source='SIHAM'
+  and asref.deleted_on IS NULL and asref.source='SIHAM'
 ```
 
-Il est possible de compléter cela en indiquant un seuil minimal d'abonnement (à UCN on envisage un minimum de six abonnements).
-
-### Absences non justifiées
-
-Le but est d'identifier des agents "souvent" absents à des formations sans raison. 
+### Lister les supérieur·es et les agent·es associé·es en cours de validité.
 
 ```sql
-select
-    concat (coalesce(max(a.nom_usage), max(s.nom)), ' ', coalesce(max(a.prenom), max(s.prenom))) as Denimination,
-    max(f.libelle) as Formation,
-    array_agg(seance.jour) as seance
-from formation_presence fp
-join formation_inscription fi on fp.inscription_id = fi.id
-join formation_instance session on fi.session_id = session.id
-join formation f on session.formation_id = f.id
-left join agent a on fi.agent_id = a.c_individu
-left join formation_stagiaire_externe s on fi.stagiaire_id = s.id
-left join formation_seance seance on session.id = seance.instance_id
-where 
-    statut = 'ABSENCE_NON_JUSTIFIEE'
-and seance.jour > CURRENT_DATE - INTERVAL '1 year'
-group by inscription_id
 ```
-
-Ici la fenêtre glissante est de 1 an, libre aux établissements de modifier cette fenêtre glissante.
 
 ## Entretien professionnel
 
