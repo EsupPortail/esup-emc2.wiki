@@ -54,13 +54,14 @@ user@serveur:/var/www/html$ composer install
 
 # Configuration des différentes bibliothèques
 
-## Configuration des BDD
+## Configuration des BDD et de BDDADMIN
 
 La configuration de l'envoi des courriers électroniques passe par le fichier database.local.php.
 Il est nécessaire de récupérer la configuration et d'adapter celle-ci.
 
 ```bash
 user@serveur:/var/www/html$ cp config/autoload/database.local.php.dist config/autoload/database.local.php
+user@serveur:/var/www/html$ cp config/autoload/unicaen-bdd-admin.local.php.dist config/autoload/unicaen-bdd-admin.local.php
 ```
 
 Il y a deux connexions à paramétrer :
@@ -69,6 +70,8 @@ Il y a deux connexions à paramétrer :
 Pour la configuration, il est nécessaire de préciser le serveur, la base, l'utilisateur et le mot de passe dans les clefs correspondantes.
 
 **N.B.** : à un moment dans le "futur", `orm_octopus` sera renommé `orm_sirh`
+
+Pour simplifier le paramétrage, les déclarations des secret liée au base de données passe par des constantes.
 
 ## Configuration de l'envoi des courriers électroniques
 
@@ -117,7 +120,6 @@ L'authentification est à paramétrer par le biais de trois fichiers :
 ```bash 
 user@serveur:/var/www/html$ mv config/autoload/unicaen-ldap.local.php.dist config/autoload/unicaen-ldap.local.php
 user@serveur:/var/www/html$ mv config/autoload/unicaen-authentification.local.php.dist config/autoload/unicaen-authentification.local.php
-user@serveur:/var/www/html$ mv config/autoload/unicaen-app.local.php.dist config/autoload/unicaen-app.local.php
 user@serveur:/var/www/html$ mv config/autoload/unicaen-app.local.php.dist config/autoload/unicaen-app.local.php
 ```
 
