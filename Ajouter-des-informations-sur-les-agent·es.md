@@ -51,5 +51,14 @@ Voici l'exemple de la synchronisation utilisée à Caen
 ],
 ```
 
+Exemple de quelques lignes de cette vue `V_EMC2_AGENT_REF` : 
+```csv
+"id","agent_id","source","id_source"
+"8486_OCTOPUS_8486","8486", "OCTOPUS", "8486"
+"8486_SIHAM_UCN000017566","8486","SIHAM","UCN000017566"
+```
+
+
+
 
 
