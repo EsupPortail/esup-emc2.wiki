@@ -10,7 +10,11 @@ Pour répondre à ces besoins, la table `AGENT_REF` a été ajoutée afin de per
 
 ### Structure de cette table
 
+Tous ces identifiants sont stocké dans la table `AGENT_REF` qui a la structure suivante : 
+* `id` : identifiant unique sous la forme d'un `varchar(256)` (clef primaire)
+* `agent_id`: identifiant de l'agent·e qui porte le matricule (clef étrangère référencant c_individu de la table agent)
 
+**NB:** la clef primaire qui est utilisé à caen est la concaténation suivante : `agent_id || '_' || source || '_' || id_source`
 
 ### Affichage de ces informations dans l'application
 
