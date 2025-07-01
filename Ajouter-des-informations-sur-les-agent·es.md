@@ -18,12 +18,38 @@ Tous ces identifiants sont stocké dans la table `AGENT_REF` qui a la structure 
 
 Puis les colonnes associées à l'historisation : `created_on`, `updated_on`, `deleted_on`, `source_id`, `id_orig`.
 
-**NB:** la clef primaire qui est utilisé à caen est la concaténation suivante : `agent_id || '_' || source || '_' || id_source`
+**NB:** la clef primaire qui est utilisée à caen est la concaténation suivante : `agent_id || '_' || source || '_' || id_source`
 
-### Affichage de ces informations dans l'application
+### Utilisation et présentation de ces informations dans l'application
 
+L'information est affichée sur la page de l'agent·e dans les informations générales.
+![Capture d’écran de 2025-07-01 13-51-38](https://github.com/user-attachments/assets/817ceee8-7a3f-4412-ab54-dc1294be18f3)
+
+Elle peut aussi être utilisé pour les imports des chaînes hiérarchiques.
+![Capture d’écran de 2025-07-01 13-52-26](https://github.com/user-attachments/assets/c5b799e0-5fb2-4117-9fcd-dd3328339f12)
 
 ### Synchronisation
+
+Ces données ne peuvent pas être saisie à même l'application mais doivent être synchronisées.
+
+Voici l'exemple de la synchronisation utilisée à Caen
+```php
+'AGENT_REF' => [
+    'order' => 9000,
+    'source' => 'OCTOPUS',
+    'orm_source' => 'orm_octopus',
+    'orm_destination' => 'orm_default',
+    'table_source' => 'V_EMC2_AGENT_REF',
+    'table_destination' => 'agent_ref',
+    'correspondance' => [
+        'ID' => 'id',
+        'AGENT_ID' => 'agent_id',
+        'SOURCE' => 'source',
+        'ID_SOURCE' => 'id_source',
+    ],
+    'id' => 'ID',
+],
+```
 
 
 
