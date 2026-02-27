@@ -1,3 +1,5 @@
+## À propos de l'installation
+
 * **Quelle version de PHP ai-je besoin ?**
 
 Aujourd'hui EMC2 fonctionne en `PHP 8.2` (Security Support Until Dec 2025).
@@ -38,3 +40,11 @@ EMC2 n'utilise pas de chose particulière et devrait pouvoir fonctionner sur les
 Pour repère à UCN la version utilisée est la version 13.
 
 L'extension `unaccent` est nécessaire pour permettre les recherches parmi les agents de l'établissement.
+
+## Fonctionnement de l'attribution de rôles
+
+* **Comment le rôle Agent est attribué "automatiquement" ?**
+
+Le rôle comme d'autres rôles est un rôle dit automatique (rôle avec un engrenage plutôt qu'une personne). C'est à dire qu'il n'y a pas besoin (heureusement) de l'attribuer à la main dans l'interface des utilisateurs pour tous les agents.
+<img width="1576" height="479" alt="Capture d’écran du 2026-02-27 10-05-59" src="https://github.com/user-attachments/assets/705177c4-8821-4bcc-bf70-8a2d93962e04" />
+
