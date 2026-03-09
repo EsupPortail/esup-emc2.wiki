@@ -267,6 +267,12 @@ chmod 777 /var/www/html/upload
 
 ## Vérification de l'installation
 
+**Important:** Pour que cela fonctionne il est nécessaire de données une valeur aux paramètres INSTALL_PATH. Cette valeur correspond au répertoire d'installation de l'application.
+```sql
+update unicaen_parametre_parametre set valeur='/var/www/html' where code = 'INSTALL_PATH';
+```
+
+
 Dans le menu `Administration > Vérification de l'installation` on retrouve une interface de contrôle qui vérifie si tous (ou presque) les éléments attendu par un module ou une bibliothèque sont bien en base de donnée.
 
 Un rapide parcours de cette page permet de voir si des manques sont présents
