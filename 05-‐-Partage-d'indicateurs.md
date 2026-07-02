@@ -72,6 +72,28 @@ where shd.histo_destruction IS NULL and shd.deleted_on IS NULL
   and asref.deleted_on IS NULL and asref.source='SIHAM'
 ```
 
+### Lister les supérieures actif·ives sans affectations
+
+```sql
+select
+    a.c_individu AS "Agent (Matricule)",
+    coalesce(a.nom_usage, a.nom_famille) || ' ' || a.prenom AS "Agent (Dénomination)",
+    s.c_individu as "Supérieur·e (Matricule)",
+    coalesce(s.nom_usage, s.nom_famille) || ' ' || s.prenom AS "Supérieur·e (Dénomination)"
+from agent_hierarchie_superieur ahs
+join agent a on ahs.agent_id = a.c_individu
+join agent s on ahs.superieur_id = s.c_individu
+left join agent_carriere_affectation aca on
+    (aca.agent_id = s.c_individu AND aca.deleted_on IS NULL AND  coalesce(aca.date_debut, now()) <= now() AND coalesce(aca.date_fin, now()) >= now())
+where
+    -- Pas annuler en interne à EMC2 ou dans la source synchronisé
+    ahs.histo_destruction IS NULL AND ahs.deleted_on IS NULL
+    -- en cours d'activité
+AND coalesce(ahs.date_debut, now()) <= now() AND coalesce(ahs.date_fin, now()) >= now()
+    -- sans affectation
+AND aca.id IS NULL
+``
+
 ## Entretien professionnel
 
 ### Lister les entretiens professionnels d'une campagne et leur état d'avancement
