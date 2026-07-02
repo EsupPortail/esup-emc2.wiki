@@ -224,5 +224,34 @@ Il faudrait considérer les critères d' "exclusion" de la campagne de votre ét
 * un critère d' "ancienneté" sur le poste (par exemple au moins 3 mois en poste pour que l'entretien soit pertinent) : soit via l'affectation  `agent_carriere_affectation` ou le grade `agent_carriere_grade`.
 * considérer les situations de blocage ou de forçage : situation noté dans la table `entretienprofessionnel_agent_force`
 
+### Remonter des observations pour une campagne
 
+Les observations étant enregistré dans chaque entretien professionnel, il peut être commande d'extraire les observations émise par agent et par type d'observation.
+
+****Remarque : **** tinymce (l'éditeur de texte enrichi) retourne de l'html ce qui par souci de clarté demande de décoder les caractères accentués et de retirer le balisage. 
+
+```sql
+SELECT
+    a.c_individu AS matricule, a.nom_usage || ' ' || a.prenom AS denomination, t.libelle AS type,
+    trim(regexp_replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(i.observation,
+                        '&agrave;', 'à'),
+                        '&eacute;', 'é'),
+                        '&egrave;', 'è'),
+                        '&ecirc;', 'ê'),
+                        '&ccedil;', 'ç'),
+                        '&nbsp;', ' '),
+                        '&rsquo;', ''''),
+                        '&oelig;', 'œ'),
+                        '&deg;', '°'),
+                        '&amp;', '&'),
+                        '<[^>]+>', '', 'g'
+         )) AS observation
+FROM entretienprofessionnel ep
+JOIN entretienprofessionnel_campagne ec ON ec.id = ep.campagne_id
+JOIN agent a ON ep.agent = a.c_individu
+JOIN entretienprofessionnel_observation epobs ON ep.id = epobs.entretien_id
+JOIN unicaen_observation_observation_instance i ON epobs.observation_id = i.id
+JOIN unicaen_observation_observation_type t ON i.type_id = t.id
+WHERE ec.annee = '2025/2026' and i.histo_destruction IS NULL and ep.histo_destruction IS NULL ORDER BY a.c_individu
+```
 
