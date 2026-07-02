@@ -74,6 +74,9 @@ where shd.histo_destruction IS NULL and shd.deleted_on IS NULL
 
 ### Lister les supérieures actif·ives sans affectations
 
+Il est possible que des chaînes hiérachiques, qui n'auraient pas été bornées dans le temps, n'ayent plus de sens à l'instant t.
+Ici, je propose de tester si le ou la  supérieure n'est plus d'affectation en cours (on peut étendre pour les autorités).
+
 ```sql
 select
     a.c_individu AS "Agent (Matricule)",
@@ -86,7 +89,7 @@ join agent s on ahs.superieur_id = s.c_individu
 left join agent_carriere_affectation aca on
     (aca.agent_id = s.c_individu AND aca.deleted_on IS NULL AND  coalesce(aca.date_debut, now()) <= now() AND coalesce(aca.date_fin, now()) >= now())
 where
-    -- Pas annuler en interne à EMC2 ou dans la source synchronisé
+    -- Pas annulée en interne dans EMC2 ou dans la source synchronisée
     ahs.histo_destruction IS NULL AND ahs.deleted_on IS NULL
     -- en cours d'activité
 AND coalesce(ahs.date_debut, now()) <= now() AND coalesce(ahs.date_fin, now()) >= now()
