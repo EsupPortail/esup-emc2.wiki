@@ -92,7 +92,7 @@ where
 AND coalesce(ahs.date_debut, now()) <= now() AND coalesce(ahs.date_fin, now()) >= now()
     -- sans affectation
 AND aca.id IS NULL
-``
+```
 
 ## Entretien professionnel
 
