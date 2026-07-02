@@ -226,7 +226,7 @@ Il faudrait considérer les critères d' "exclusion" de la campagne de votre ét
 
 ### Remonter des observations pour une campagne
 
-Les observations étant enregistré dans chaque entretien professionnel, il peut être commande d'extraire les observations émise par agent et par type d'observation.
+Les observations étant enregistrées dans chaque entretien professionnel, il peut être commode d'extraire les observations émises par agent et par type d'observation.
 
 **Remarque :** tinymce (l'éditeur de texte enrichi) retourne de l'html ce qui par souci de clarté demande de décoder les caractères accentués et de retirer le balisage. 
 
@@ -295,3 +295,5 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
+
+Cet indicateur peut avoir un intérêt à chaque campagne et peut être exprimer sous la forme d'un indicateur de campagne en remplacant `ec.annee = '2025/2026'` par `ec.id = :campagne`
