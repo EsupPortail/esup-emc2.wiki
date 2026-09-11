@@ -315,4 +315,23 @@ Cet indicateur peut avoir un intérêt à chaque campagne et peut être exprimer
 
 ## Indicateurs permettant l'extraction depuis les CREP et les CREF
 
+Les CREP et les CREF utilisent des `Autoform` qui sont modifiables/paramètrables depuis l'administration de l'application (Administration > Formulaires).
+
+Dans les formulaires associés, certains champs sont étiquetés avec des mots clés. 
+Ces mots clés sont déjà utilisés dans la partie template et peuvent être utilisés pour les récupérer dans un indicateur.
+<img width="1120" height="377" alt="Capture d’écran du 2026-09-11 11-16-09" src="https://github.com/user-attachments/assets/c46931f4-1179-481c-90a0-1a2eb131ca89" />
+
+Ici sur cette exemple le champ "Formations demandées et non suivies" et étiqueté par les mots clés CREF et 3.
+Ainsi pour récupérer toutes les données associés à ces champs pour la campagne 2025/2026 ont peut utiliser la requête suivante :
+
+```sql
+select 
+``
+
+
+
+Il est a noté qu'il est possibile 
+
 ### Utilisation des mots clefs pour récupérer des données ciblées
+
+
