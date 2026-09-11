@@ -315,7 +315,7 @@ Cet indicateur peut avoir un intérêt à chaque campagne et peut être exprimer
 
 ## Indicateurs permettant l'extraction depuis les CREP et les CREF
 
-### Avant propos sur les données stockés
+### Avant propos sur les données stockées
 
 Les CREP et les CREF utilisent des `Autoform` qui sont modifiables/paramètrables depuis l'administration de l'application (Administration > Formulaires).
 
