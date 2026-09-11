@@ -315,7 +315,11 @@ Cet indicateur peut avoir un intérêt à chaque campagne et peut être exprimer
 
 ## Indicateurs permettant l'extraction depuis les CREP et les CREF
 
+### Avant propos sur les données stockés
+
 Les CREP et les CREF utilisent des `Autoform` qui sont modifiables/paramètrables depuis l'administration de l'application (Administration > Formulaires).
+
+
 
 Dans les formulaires associés, certains champs sont étiquetés avec des mots clés. 
 Ces mots clés sont déjà utilisés dans la partie template et peuvent être utilisés pour les récupérer dans un indicateur.
@@ -343,7 +347,7 @@ WHERE ec.annee = '2025/2026'
 
 
 
-Il est a noté qu'il est possibile 
+Il est a noté qu'il est possible 
 
 ### Utilisation des mots clefs pour récupérer des données ciblées
 
