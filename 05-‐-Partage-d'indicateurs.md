@@ -321,12 +321,25 @@ Dans les formulaires associés, certains champs sont étiquetés avec des mots c
 Ces mots clés sont déjà utilisés dans la partie template et peuvent être utilisés pour les récupérer dans un indicateur.
 <img width="1120" height="377" alt="Capture d’écran du 2026-09-11 11-16-09" src="https://github.com/user-attachments/assets/c46931f4-1179-481c-90a0-1a2eb131ca89" />
 
-Ici sur cette exemple le champ "Formations demandées et non suivies" et étiqueté par les mots clés CREF et 3.
+
+
+Ici sur cette exemple le champ "Réalisation des objectifs de l’année écoulée" et étiqueté par les mots clés CREP et réalisation.
 Ainsi pour récupérer toutes les données associés à ces champs pour la campagne 2025/2026 ont peut utiliser la requête suivante :
 
 ```sql
-select 
-``
+SELECT
+    r.reponse as réponse
+FROM unicaen_autoform_formulaire_reponse r
+ JOIN unicaen_autoform_champ c ON c.id = r.champ
+ JOIN entretienprofessionnel e ON e.formulaire_instance = r.instance
+ JOIN entretienprofessionnel_campagne ec ON e.campagne_id = ec.id
+ JOIN agent a ON a.c_individu = e.agent
+WHERE ec.annee = '2025/2026'
+  AND c.mots_clefs ILIKE '%CREP;realisation%'
+  AND r.reponse IS NOT NULL
+  AND e.histo_destruction IS NULL -- l'entretien n'a pas été annulé
+  AND r.histo_destruction IS NULL -- la réponse n'a pas été changée
+```
 
 
 
