@@ -1,6 +1,56 @@
 # Partage d'indicateurs
 
-Page recensant de indicateurs utilisés par des établissements pouvant être repris.
+Page recensant de indicateurs utilisés par des établissements pouvant être repris et quelques fonctions utilitaire pour faciliter le dépouillement.
+
+## Fonctions utiliaires
+
+Liste de fonction que l'utilisateur ayant accés à la base de données peut déclarer une fois et qui ensuite peut être utiliser pour les indicateurs
+
+### Transcoding des caractères HTML
+
+Les données qui proviennent d'éditeur en texte enrichi sont encodée avec des entités html ce qui transcode `déjà` en `d&eacute;j&agrave;`.
+Ce qui rend illisible les exports CSV des indicateurs.
+
+La fonction suivante permet de décoder les caractères les plus courants et peut être étendu au besoin pour des caractères oubliés.
+
+```sql
+CREATE OR REPLACE FUNCTION decode_html_entities(text)
+    RETURNS text AS $$
+DECLARE
+    result text := $1;
+BEGIN
+    -- Entités françaises courantes
+    result := REPLACE(result, '&eacute;', 'é');
+    result := REPLACE(result, '&Eacute;', 'É');
+    result := REPLACE(result, '&egrave;', 'è');
+    result := REPLACE(result, '&Egrave;', 'È');
+    result := REPLACE(result, '&ecirc;', 'ê');
+    result := REPLACE(result, '&Ecirc;', 'Ê');
+    result := REPLACE(result, '&agrave;', 'à');
+    result := REPLACE(result, '&Agrave;', 'À');
+    result := REPLACE(result, '&acirc;', 'â');
+    result := REPLACE(result, '&Acirc;', 'Â');
+    result := REPLACE(result, '&ugrave;', 'ù');
+    result := REPLACE(result, '&Ugrave;', 'Ù');
+    result := REPLACE(result, '&ucirc;', 'û');
+    result := REPLACE(result, '&Ucirc;', 'Û');
+    result := REPLACE(result, '&ocirc;', 'ô');
+    result := REPLACE(result, '&Ocirc;', 'Ô');
+    result := REPLACE(result, '&ccedil;', 'ç');
+    result := REPLACE(result, '&Ccedil;', 'Ç');
+
+    -- Entités courantes
+    result := REPLACE(result, '&amp;', '&');
+    result := REPLACE(result, '&lt;', '<');
+    result := REPLACE(result, '&gt;', '>');
+    result := REPLACE(result, '&quot;', '"');
+    result := REPLACE(result, '&apos;', '''');
+    result := REPLACE(result, '&nbsp;', ' ');
+
+    RETURN result;
+END;
+$$ LANGUAGE plpgsql;
+```
 
 ## Agent·es
 
