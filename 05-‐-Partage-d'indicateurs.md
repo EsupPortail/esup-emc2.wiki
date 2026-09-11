@@ -301,7 +301,7 @@ Les observations étant enregistrées dans chaque entretien professionnel, il pe
 ```sql
 SELECT
     a.c_individu AS matricule, a.nom_usage || ' ' || a.prenom AS denomination, t.libelle AS type,
-    trim(decode_html_entities(replace(i.observation,'<[^>]+>', '', 'g')) AS observation
+    trim(decode_html_entities(remove_html_tags(i.observation)) AS observation
 FROM entretienprofessionnel ep
 JOIN entretienprofessionnel_campagne ec ON ec.id = ep.campagne_id
 JOIN agent a ON ep.agent = a.c_individu
