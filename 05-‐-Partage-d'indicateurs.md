@@ -52,6 +52,24 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
+### Retrait des balises HTML
+
+Les données qui proviennent d'éditeur en texte enrichi encode les mises en forme via des balises HTML ce qui est commode pour l'affichage dans l'application mais pollue les exportations CSV.
+
+La fonction suivante permet retirer les balises.
+
+```sql
+CREATE OR REPLACE FUNCTION remove_html_tags(text)
+    RETURNS text AS $$
+DECLARE
+    result text := $1;
+BEGIN
+    result := regexp_replace(result, '<[^>]+>', '', 'g');
+RETURN result;
+END;
+$$ LANGUAGE plpgsql;
+```
+
 ## Agent·es
 
 ### Agent·es sans affectation principale
