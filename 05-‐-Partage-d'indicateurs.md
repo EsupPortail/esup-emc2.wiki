@@ -283,19 +283,7 @@ Les observations étant enregistrées dans chaque entretien professionnel, il pe
 ```sql
 SELECT
     a.c_individu AS matricule, a.nom_usage || ' ' || a.prenom AS denomination, t.libelle AS type,
-    trim(regexp_replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(i.observation,
-                        '&agrave;', 'à'),
-                        '&eacute;', 'é'),
-                        '&egrave;', 'è'),
-                        '&ecirc;', 'ê'),
-                        '&ccedil;', 'ç'),
-                        '&nbsp;', ' '),
-                        '&rsquo;', ''''),
-                        '&oelig;', 'œ'),
-                        '&deg;', '°'),
-                        '&amp;', '&'),
-                        '<[^>]+>', '', 'g'
-         )) AS observation
+    trim(decode_html_entities(replace(i.observation,'<[^>]+>', '', 'g')) AS observation
 FROM entretienprofessionnel ep
 JOIN entretienprofessionnel_campagne ec ON ec.id = ep.campagne_id
 JOIN agent a ON ep.agent = a.c_individu
@@ -303,47 +291,6 @@ JOIN entretienprofessionnel_observation epobs ON ep.id = epobs.entretien_id
 JOIN unicaen_observation_observation_instance i ON epobs.observation_id = i.id
 JOIN unicaen_observation_observation_type t ON i.type_id = t.id
 WHERE ec.annee = '2025/2026' and i.histo_destruction IS NULL and ep.histo_destruction IS NULL ORDER BY a.c_individu
-```
-
-Plutôt que d'utiliser la chaine de `replace` il est possible de déclarer une fonction qui transcode les caractères spéciaux tel que suit : 
-
-```sql
-CREATE OR REPLACE FUNCTION decode_html_entities(text)
-    RETURNS text AS $$
-DECLARE
-    result text := $1;
-BEGIN
-    -- Entités françaises courantes
-    result := REPLACE(result, '&eacute;', 'é');
-    result := REPLACE(result, '&Eacute;', 'É');
-    result := REPLACE(result, '&egrave;', 'è');
-    result := REPLACE(result, '&Egrave;', 'È');
-    result := REPLACE(result, '&ecirc;', 'ê');
-    result := REPLACE(result, '&Ecirc;', 'Ê');
-    result := REPLACE(result, '&agrave;', 'à');
-    result := REPLACE(result, '&Agrave;', 'À');
-    result := REPLACE(result, '&acirc;', 'â');
-    result := REPLACE(result, '&Acirc;', 'Â');
-    result := REPLACE(result, '&ugrave;', 'ù');
-    result := REPLACE(result, '&Ugrave;', 'Ù');
-    result := REPLACE(result, '&ucirc;', 'û');
-    result := REPLACE(result, '&Ucirc;', 'Û');
-    result := REPLACE(result, '&ocirc;', 'ô');
-    result := REPLACE(result, '&Ocirc;', 'Ô');
-    result := REPLACE(result, '&ccedil;', 'ç');
-    result := REPLACE(result, '&Ccedil;', 'Ç');
-
-    -- Entités courantes
-    result := REPLACE(result, '&amp;', '&');
-    result := REPLACE(result, '&lt;', '<');
-    result := REPLACE(result, '&gt;', '>');
-    result := REPLACE(result, '&quot;', '"');
-    result := REPLACE(result, '&apos;', '''');
-    result := REPLACE(result, '&nbsp;', ' ');
-
-    RETURN result;
-END;
-$$ LANGUAGE plpgsql;
 ```
 
 Cet indicateur peut avoir un intérêt à chaque campagne et peut être exprimer sous la forme d'un indicateur de campagne en remplacant `ec.annee = '2025/2026'` par `ec.id = :campagne`
