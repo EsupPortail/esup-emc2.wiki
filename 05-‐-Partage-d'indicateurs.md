@@ -312,3 +312,7 @@ WHERE ec.annee = '2025/2026' and i.histo_destruction IS NULL and ep.histo_destru
 ```
 
 Cet indicateur peut avoir un intérêt à chaque campagne et peut être exprimer sous la forme d'un indicateur de campagne en remplacant `ec.annee = '2025/2026'` par `ec.id = :campagne`
+
+## Indicateurs permettant l'extraction depuis les CREP et les CREF
+
+### Utilisation des mots clefs pour récupérer des données ciblées
