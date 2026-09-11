@@ -319,13 +319,15 @@ Cet indicateur peut avoir un intérêt à chaque campagne et peut être exprimer
 
 Les CREP et les CREF utilisent des `Autoform` qui sont modifiables/paramètrables depuis l'administration de l'application (Administration > Formulaires).
 
+Les données sont structurées comme le montre le diagramme ci-dessous.
+<img width="1080" height="652" alt="autoform" src="https://github.com/user-attachments/assets/ac053401-1f27-4b1b-a8b1-a3ecc158c9a7" />
+
+Les données associées au CREP sont dans l'instance pointée par `formulaire_instance` et celle du CREF dans l'instance pointée par `formation_instance`.
 
 
 Dans les formulaires associés, certains champs sont étiquetés avec des mots clés. 
 Ces mots clés sont déjà utilisés dans la partie template et peuvent être utilisés pour les récupérer dans un indicateur.
 <img width="1120" height="377" alt="Capture d’écran du 2026-09-11 11-16-09" src="https://github.com/user-attachments/assets/c46931f4-1179-481c-90a0-1a2eb131ca89" />
-
-
 
 Ici sur cette exemple le champ "Réalisation des objectifs de l’année écoulée" et étiqueté par les mots clés CREP et réalisation.
 Ainsi pour récupérer toutes les données associés à ces champs pour la campagne 2025/2026 ont peut utiliser la requête suivante :
