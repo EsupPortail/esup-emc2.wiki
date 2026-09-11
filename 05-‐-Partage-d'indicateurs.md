@@ -329,8 +329,8 @@ Dans les formulaires associés, certains champs sont étiquetés avec des mots c
 Ces mots clés sont déjà utilisés dans la partie template et peuvent être utilisés pour les récupérer dans un indicateur.
 <img width="1120" height="377" alt="Capture d’écran du 2026-09-11 11-16-09" src="https://github.com/user-attachments/assets/c46931f4-1179-481c-90a0-1a2eb131ca89" />
 
-Ici sur cette exemple le champ "Réalisation des objectifs de l’année écoulée" et étiqueté par les mots clés CREP et réalisation.
-Ainsi pour récupérer toutes les données associés à ces champs pour la campagne 2025/2026 ont peut utiliser la requête suivante :
+Ici sur cette exemple le champ "Réalisation des objectifs de l’année écoulée" et étiqueté par les mots clés `CREP` et `réalisation.
+Ainsi pour récupérer toutes les données associées à ces champs pour la campagne 2025/2026 ont peut utiliser la requête suivante :
 
 ```sql
 SELECT
@@ -347,10 +347,44 @@ WHERE ec.annee = '2025/2026'
   AND r.histo_destruction IS NULL -- la réponse n'a pas été changée
 ```
 
+### Récupération de la liste des formations demandées par les agents lors d'une campagne
 
+Si vous utilisez le formulaire par défaut ce champ est étiqueté par les mots clés `CREF` et `4.1`.
+Ce champ est un champ extensible avec chaque réponse séparée par `|` et les éléments par `###`.
 
-Il est a noté qu'il est possible 
+Cette requête récupère dans un premier temps les réponses pour ce champ dans le WITH.
+Le SELECT sous le WITH permet de dépouiller les réponses pour les rendre lisible.
 
-### Utilisation des mots clefs pour récupérer des données ciblées
+```sql
+WITH reponse AS (
+    SELECT
+      a.c_individu AS identifiant,
+      concat(a.nom_usage, ' ', a.prenom) AS agent,
+      c.libelle AS champ,
+      trim(decode_html_entities(r.reponse)) AS reponse
+    FROM unicaen_autoform_formulaire_reponse r
+      JOIN unicaen_autoform_champ c ON c.id = r.champ
+      JOIN entretienprofessionnel e ON e.formation_instance = r.instance
+      JOIN entretienprofessionnel_campagne ec ON e.campagne_id = ec.id
+      JOIN agent a ON a.c_individu = e.agent
+    WHERE ec.annee = '2025/2026'
+      AND c.mots_clefs ILIKE '%CREF;4.1%'
+      AND r.reponse IS NOT NULL
+      AND trim(r.reponse) <> ''
+      AND r.histo_destruction IS NULL
+      AND e.histo_destruction IS NULL
+)
+SELECT
+    identifiant,
+    agent,
+    champ,
+    split_part(person, '###', 1) AS Libellé,
+    split_part(person, '###', 2) AS Type,
+    split_part(person, '###', 3) AS Origine,
+    split_part(person, '###', 4) AS Durée
+FROM reponse r
+CROSS JOIN LATERAL unnest(string_to_array(r.reponse, '|')) AS person
+where split_part(person, '###', 1) <> ''
+```
 
 
